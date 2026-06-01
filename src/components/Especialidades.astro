@@ -1,0 +1,144 @@
+---
+// Especialidades.astro — Premium editorial catalog with asymmetrical detail frames
+const BASE = 'https://www.cetprociroalegria.edu.pe';
+
+const specialties = [
+  {
+    id: 'fabricacion',
+    title: 'Fabricación de Prendas de Vestir',
+    desc: 'Domina técnicas avanzadas de patronaje, diseño de moda y confección de prendas con maquinaria textil industrial de alta tecnología.',
+    duration: '12 meses',
+    icon: 'fa-scissors',
+    accentColor: 'border-l-4 border-rose-600',
+    iconColor: 'text-rose-600 bg-rose-50',
+    img: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.1.jpeg`,
+  },
+  {
+    id: 'panaderia',
+    title: 'Panadería y Pastelería',
+    desc: 'Adquiere destrezas artesanales y modernas de panificación, pastelería fina y decoración de postres bajo estándares comerciales de alta cocina.',
+    duration: '8 meses',
+    icon: 'fa-wheat-awn',
+    accentColor: 'border-l-4 border-amber-500',
+    iconColor: 'text-amber-600 bg-amber-50',
+    img: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.1.jpeg`,
+  },
+  {
+    id: 'computacion',
+    title: 'Computación e Informática',
+    desc: 'Capacítate en las herramientas de productividad informática esenciales: ofimática corporativa, diseño gráfico digital y soporte técnico.',
+    duration: '18 meses',
+    icon: 'fa-laptop-code',
+    accentColor: 'border-l-4 border-blue-600',
+    iconColor: 'text-blue-600 bg-blue-50',
+    img: `${BASE}/imagenes/computacion%20e%20informatica/computacion.1.jpeg`,
+  },
+  {
+    id: 'estilismo',
+    title: 'Estilismo Profesional',
+    desc: 'Especialízate en la cosmetología de alta demanda: corte de cabello, colorimetría, peinados complejos, tratamiento capilar y maquillaje.',
+    duration: '12 meses',
+    icon: 'fa-wand-magic-sparkles',
+    accentColor: 'border-l-4 border-purple-600',
+    iconColor: 'text-purple-600 bg-purple-50',
+    img: `${BASE}/imagenes/ESTILISMO/estilismo.1.jpeg`,
+  },
+  {
+    id: 'corte',
+    title: 'Corte y Ensamblaje Industrial',
+    desc: 'Aprende patronaje a escala industrial, trazo de precisión en masa y técnicas de ensamblaje con estándares rigurosos de control de calidad.',
+    duration: '6 meses',
+    icon: 'fa-industry',
+    accentColor: 'border-l-4 border-teal-600',
+    iconColor: 'text-teal-600 bg-teal-50',
+    img: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.3.jpeg`,
+  },
+  {
+    id: 'barberia',
+    title: 'Barbería y Peluquería',
+    desc: 'Especialízate en cortes masculinos de precisión, degradados (fade), diseño de barba, afeitado clásico a navaja y colorimetría capilar.',
+    duration: '6 meses',
+    icon: 'fa-scissors',
+    accentColor: 'border-l-4 border-sky-600',
+    iconColor: 'text-sky-600 bg-sky-50',
+    img: `${BASE}/imagenes/ESTILISMO/estilismo.6.jpeg`,
+  },
+];
+---
+
+<section id="especialidades" class="py-24 lg:py-32 relative bg-gray-50 border-b border-gray-100">
+  
+  <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle, #000000 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+  <div class="relative section-wrapper">
+
+    <!-- Header -->
+    <div class="text-center mb-20 reveal">
+      <span class="inline-block px-3.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-brand-50 text-brand-700 border border-brand-100 mb-3">
+        Programas de Estudio
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+        Especialidades Técnicas de <span class="text-brand-700">Rango Oficial</span>
+      </h2>
+      <p class="text-gray-650 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mt-2 font-medium">
+        Planes curriculares alineados a las demandas del mercado regional, autorizados y licenciados por el MINEDU.
+      </p>
+    </div>
+
+    <!-- Editorial List Layout (Alternative, High-End Card Catalog) -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {specialties.map(({ id, title, desc, duration, icon, accentColor, iconColor, img }) => (
+        <article
+          class={`bg-white border border-gray-150 rounded-xl overflow-hidden flex flex-col hover:border-gray-300 hover:shadow-xl transition-all duration-300 reveal group ${accentColor}`}
+          id={`specialty-${id}`}
+        >
+          <!-- Cinematic Image frame inside card -->
+          <div class="relative h-52 overflow-hidden bg-gray-100">
+            <img
+              src={img}
+              alt={title}
+              class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-104"
+              loading="lazy"
+              onerror="this.style.display='none'; this.parentElement.classList.add('bg-brand-900')"
+            />
+            
+            <!-- Float indicators -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10">
+              <span class="px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-xs border border-white/10 text-white text-[9px] font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-clock mr-1 text-accent-400"></i>
+                {duration}
+              </span>
+              <div class={`w-9 h-9 rounded-lg flex items-center justify-center border border-white/20 shadow-md ${iconColor}`}>
+                <i class={`fa-solid ${icon} text-sm`}></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial descriptive area -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-2">
+              <h3 class="font-display font-extrabold text-gray-900 text-lg group-hover:text-brand-700 transition-colors duration-200 leading-snug">
+                {title}
+              </h3>
+              <p class="text-gray-550 text-xs sm:text-sm leading-relaxed font-medium">
+                {desc}
+              </p>
+            </div>
+
+            <!-- Pre-enrollment elegant button -->
+            <button
+              class="specialty-inscribete w-full py-3 rounded-md bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
+              data-specialty={title}
+            >
+              <i class="fa-solid fa-file-pen text-accent-400"></i>
+              Ficha de Inscripción
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

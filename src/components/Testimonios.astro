@@ -1,0 +1,99 @@
+---
+// Testimonios.astro — Premium editorial graduates testimonials
+const testimonials = [
+  {
+    name: 'Miriam Flores Vásquez',
+    specialty: 'Egresada — Panadería y Pastelería',
+    graduation: '2021',
+    quote: 'Gracias al CETPRO Ciro Alegría aprendí todo lo necesario para abrir mi propio negocio. Hoy tengo mi pastelería "Delicias Miryam" con 3 trabajadoras y atendemos pedidos a toda Pucallpa.',
+    achievement: 'Propietaria de Pastelería',
+    icon: 'fa-wheat-awn',
+    iconColor: 'text-amber-600 bg-amber-50 border-amber-100',
+    badge: 'Emprendedora del Año 2023',
+    photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&crop=face',
+  },
+  {
+    name: 'Carlos Rengifo Panduro',
+    specialty: 'Egresado — Computación e Informática',
+    graduation: '2022',
+    quote: 'Los conocimientos que adquirí en computación e informática me permitieron trabajar en una empresa privada desde el día que me titulé. El nivel de los profesores es excelente y muy práctico.',
+    achievement: 'Técnico en Soporte TI',
+    icon: 'fa-laptop-code',
+    iconColor: 'text-brand-700 bg-brand-50 border-brand-100',
+    badge: 'Empleado al Egresar',
+    photo: 'https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=80&h=80&fit=crop&crop=face',
+  },
+  {
+    name: 'Deysi Ríos Torres',
+    specialty: 'Egresada — Estilismo Profesional',
+    graduation: '2020',
+    quote: 'Salí del CETPRO con todo el conocimiento técnico y la confianza para trabajar. Hoy soy la estilista de cabecera de más de 40 clientas fijas en mi salón "Estilo Deysi" en Yarinacocha.',
+    achievement: 'Dueña de Salón de Estilismo',
+    icon: 'fa-wand-magic-sparkles',
+    iconColor: 'text-purple-600 bg-purple-50 border-purple-100',
+    badge: 'Emprendedora Ucayalina',
+    photo: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=80&h=80&fit=crop&crop=face',
+  },
+];
+---
+
+<section id="testimonios" class="py-24 lg:py-32 bg-gray-50 border-b border-gray-100 relative">
+  <div class="section-wrapper">
+
+    <!-- Header -->
+    <div class="text-center mb-20 reveal">
+      <span class="inline-block px-3.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-brand-50 text-brand-700 border border-brand-100 mb-3">
+        Casos de Éxito
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+        Historias que Inspiran <span class="text-brand-700">a Trascender</span>
+      </h2>
+      <p class="text-gray-650 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mt-2 font-medium">
+        Nuestros graduados son el reflejo de la calidad y excelencia técnica impartida en nuestras aulas.
+      </p>
+    </div>
+
+    <!-- Editorial Testimonials Cards Grid -->
+    <div class="grid md:grid-cols-3 gap-8">
+      {testimonials.map(({ name, specialty, quote, icon, iconColor, badge, photo }) => (
+        <div class="bg-white border border-gray-150 rounded-xl p-8 flex flex-col justify-between hover:border-gray-300 hover:shadow-xl transition-all duration-300 reveal group relative">
+          
+          <!-- Decorative Top Quote Mark -->
+          <div class="absolute top-6 right-8 text-gray-100 text-6xl font-serif select-none pointer-events-none transition-colors duration-300 group-hover:text-brand-50">“</div>
+
+          <!-- Quote -->
+          <div class="space-y-4 relative z-10">
+            <!-- Icon Badge -->
+            <div class={`w-9 h-9 rounded-lg flex items-center justify-center border flex-shrink-0 ${iconColor}`}>
+              <i class={`fa-solid ${icon} text-xs`}></i>
+            </div>
+            
+            <blockquote class="text-gray-650 text-sm sm:text-base leading-relaxed italic font-medium">
+              "{quote}"
+            </blockquote>
+          </div>
+
+          <!-- Author Info footer -->
+          <div class="pt-6 border-t border-gray-100 mt-6 flex items-center gap-4">
+            <img
+              src={photo}
+              alt={name}
+              class="w-11 h-11 rounded-full object-cover ring-2 ring-gray-100"
+              loading="lazy"
+              onerror="this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent(this.alt) + '&background=f3f4f6&color=283888&bold=true'"
+            />
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-gray-900 text-sm leading-snug truncate">{name}</h3>
+              <p class="text-gray-500 text-[11px] font-bold uppercase tracking-wider mt-0.5 truncate">{specialty}</p>
+              <span class="inline-block mt-1 text-[9px] font-bold text-accent-600 bg-accent-50/50 border border-accent-100/50 px-2 py-0.5 rounded">
+                {badge}
+              </span>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

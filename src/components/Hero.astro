@@ -1,0 +1,368 @@
+---
+// Hero.astro — High-End Editorial Interactive Hero Grid (World-Class University Level)
+const carouselSlides = [
+  {
+    image: 'https://www.cetprociroalegria.edu.pe/imagenes/fotos%20carrusel/carrusel.1.jpeg',
+    title: 'Educación Técnica <span class="text-accent-400">de Excelencia</span>',
+    subtitle: 'Transformamos tu vocación en competencias profesionales de alta demanda. Aprende de forma práctica y lidera el mercado laboral de Ucayali.',
+    badge: 'Resolución Ministerial MINEDU',
+    tag: '27+ Años de Liderazgo'
+  },
+  {
+    image: 'https://www.cetprociroalegria.edu.pe/imagenes/fotos%20carrusel/carrusel2.jpeg',
+    title: 'Infraestructura y <span class="text-accent-400">Talleres Equipados</span>',
+    subtitle: 'Nuestros entornos simulan las condiciones reales de la industria. Adquiere destrezas con la maquinaria y herramientas profesionales que usarás en el trabajo.',
+    badge: 'Metodología 100% Práctica',
+    tag: 'Taller Moderno'
+  },
+  {
+    image: 'https://www.cetprociroalegria.edu.pe/imagenes/fotos%20carrusel/carrusel3.jpeg',
+    title: 'Alianzas y Bolsa <span class="text-accent-400">Laboral Activa</span>',
+    subtitle: 'Convenios directos con más de 120 empresas e instituciones de la región para garantizar tus prácticas profesionales y empleo formal al egresar.',
+    badge: '85% de Inserción Profesional',
+    tag: 'Convenios de Prácticas'
+  }
+];
+---
+
+<section
+  id="inicio"
+  class="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-950 pt-20"
+>
+  <!-- Background subtle noise and glow accents -->
+  <div class="absolute inset-0 opacity-[0.03] z-1" style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+  
+  <!-- Sleek brand colored top line -->
+  <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-700 via-accent-500 to-laurel-600 z-10"></div>
+
+  <!-- MAIN EDITORIAL GRID LAYOUT -->
+  <div class="relative section-wrapper w-full py-12 lg:py-20 z-10 flex flex-col justify-center min-h-[calc(100vh-80px)]">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- LEFT COLUMN: High-End Editorial Presentation (7 Cols) -->
+      <div class="lg:col-span-7 space-y-8 text-center lg:text-left z-10">
+        
+        <!-- Premium Pill Tag -->
+        <div class="inline-flex">
+          <div class="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gray-200/50 border border-gray-300 text-gray-800 shadow-sm backdrop-blur-xs">
+            <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+            <span id="editorial-tag">{carouselSlides[0].tag}</span>
+          </div>
+        </div>
+
+        <!-- Editorial Typography Title -->
+        <div class="space-y-4">
+          <h1
+            id="editorial-title"
+            class="font-display text-4xl sm:text-6xl font-extrabold text-gray-900 leading-[1.08] tracking-tight transition-all duration-500"
+          >
+            Educación Técnica <span class="text-accent-400">de Excelencia</span>
+          </h1>
+          <p
+            id="editorial-subtitle"
+            class="text-base sm:text-lg text-gray-700 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium transition-all duration-500"
+          >
+            Transformamos tu vocación en competencias profesionales de alta demanda. Aprende de forma práctica y lidera el mercado laboral de Ucayali.
+          </p>
+        </div>
+
+        <!-- Sleek and Clean Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+          <button
+            id="hero-inscribete"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-md font-bold text-brand-950 bg-accent-500 hover:bg-accent-400 transition-all duration-200 shadow-md hover:shadow-lg text-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            Solicitar Admisión
+          </button>
+          <a
+            href="#especialidades"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-md font-bold border border-gray-300 text-gray-800 bg-transparent hover:bg-gray-100 hover:border-gray-400 transition-all duration-200 text-sm"
+          >
+            Explorar Especialidades
+            <i class="fa-solid fa-arrow-down text-xs text-accent-400"></i>
+          </a>
+        </div>
+
+        <!-- Interactive Editorial Progress Indicators (Instead of simple dots) -->
+        <div class="pt-8 border-t border-gray-200 max-w-lg mx-auto lg:mx-0">
+          <div class="grid grid-cols-3 gap-6">
+            {carouselSlides.map((slide, i) => (
+              <button
+                class="editorial-progress-btn group text-left space-y-2 focus:outline-none cursor-pointer"
+                data-slide-index={i}
+              >
+                <!-- Line indicator with progress transition -->
+                <div class="w-full h-1 bg-gray-200 rounded-full overflow-hidden relative">
+                  <div
+                    class={`editorial-progress-fill absolute top-0 left-0 h-full bg-accent-500 rounded-full transition-all duration-500 ${i === 0 ? 'w-full' : 'w-0'}`}
+                  ></div>
+                </div>
+                <!-- Mini label showing hierarchy -->
+                <div class="transition-colors duration-300">
+                  <p class="text-[9px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-gray-600">0{i + 1}</p>
+                  <p class="text-[10px] font-bold text-gray-500 group-hover:text-gray-800 truncate">{slide.badge}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Elegant Cinematic Showcase Frame (5 Cols) -->
+      <div class="lg:col-span-5 flex flex-col justify-center items-center relative z-10 w-full max-w-md mx-auto lg:max-w-none">
+        
+        <!-- Framing container -->
+        <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden bg-brand-900 border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)] group/frame">
+          
+          <!-- Cinematic Video / Slide Images with fade-in and scale effects -->
+          {carouselSlides.map((slide, index) => (
+            <div
+              class={`absolute inset-0 w-full h-full transition-all duration-1000 ease-in-out transform ${index === 0 ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0'}`}
+              data-slide-bg-index={index}
+            >
+              <img
+                src={slide.image}
+                alt="Imagen institucional del carrusel"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover/frame:scale-102"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+              <!-- Editorial vignette/shading shadow mask -->
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-900/10 to-transparent"></div>
+            </div>
+          ))}
+
+          <!-- High-End Glassmorphic Play Trigger Overlay -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center z-20">
+            <button
+              id="play-institutional-video"
+              class="w-20 h-20 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer group/play"
+              aria-label="Reproducir Video Institucional"
+            >
+              <!-- Outer glowing ring -->
+              <div class="absolute inset-0 rounded-full bg-accent-500/20 opacity-0 group-hover/play:opacity-100 transition-opacity duration-300 animate-pulse"></div>
+              <i class="fa-solid fa-play text-xl ml-1 text-white transition-colors duration-300 group-hover/play:text-accent-400"></i>
+            </button>
+            <span class="text-white/80 text-[10px] font-bold tracking-widest uppercase mt-4 px-3 py-1 rounded-md bg-brand-950/60 backdrop-blur-xs border border-white/5 shadow-md">
+              Ver Presentación
+            </span>
+          </div>
+
+          <!-- Subtle bottom image tag/badge -->
+          <div class="absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between pointer-events-none">
+            <div class="px-3 py-1 rounded-md bg-brand-950/80 backdrop-blur-xs border border-white/10 text-white/50 text-[9px] font-bold uppercase tracking-wider">
+              Talleres Reales
+            </div>
+            <div class="px-3 py-1 rounded-md bg-accent-500/90 text-brand-950 text-[9px] font-bold uppercase tracking-wider shadow-md">
+              Admisión Abierta
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dynamic ambient glowing lights (Premium graphic design touch) -->
+  <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-700/15 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+  <div class="absolute bottom-10 right-10 w-96 h-96 bg-laurel-600/10 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+</section>
+
+<!-- VIDEO LIGHTBOX MODAL -->
+<div
+  id="video-lightbox"
+  class="fixed inset-0 z-[250] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xs"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Video Institucional"
+>
+  <div class="absolute inset-0" id="video-backdrop"></div>
+  <div class="relative z-10 w-full max-w-4xl bg-black rounded-lg overflow-hidden border border-white/10 shadow-2xl">
+    
+    <!-- Close button -->
+    <button
+      id="video-close"
+      class="absolute -top-10 right-0 text-white/80 hover:text-white text-2xl transition-colors cursor-pointer"
+      aria-label="Cerrar video"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <!-- 16:9 Video Aspect Ratio Frame -->
+    <div class="aspect-video w-full bg-black">
+      <iframe
+        id="video-iframe"
+        src=""
+        title="Video Institucional CETPRO Ciro Alegría"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        class="w-full h-full"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Complete editorial dataset for smooth sliding
+  const carouselSlides = [
+    {
+      title: 'Educación Técnica <span class="text-accent-400">de Excelencia</span>',
+      subtitle: 'Transformamos tu vocación en competencias profesionales de alta demanda. Aprende de forma práctica y lidera el mercado laboral de Ucayali.',
+      badge: 'Resolución Ministerial MINEDU',
+      tag: '27+ Años de Liderazgo'
+    },
+    {
+      title: 'Infraestructura y <span class="text-accent-400">Talleres Equipados</span>',
+      subtitle: 'Nuestros entornos simulan las condiciones reales de la industria. Adquiere destrezas con la maquinaria y herramientas profesionales que usarás en el trabajo.',
+      badge: 'Metodología 100% Práctica',
+      tag: 'Taller Moderno'
+    },
+    {
+      title: 'Alianzas y Bolsa <span class="text-accent-400">Laboral Activa</span>',
+      subtitle: 'Convenios directos con más de 120 empresas e instituciones de la región para garantizar tus prácticas profesionales y empleo formal al egresar.',
+      badge: '85% de Inserción Profesional',
+      tag: 'Convenios de Prácticas'
+    }
+  ];
+
+  const slideImgs = document.querySelectorAll('[data-slide-bg-index]') as NodeListOf<HTMLElement>;
+  const progressBtns = document.querySelectorAll('.editorial-progress-btn') as NodeListOf<HTMLButtonElement>;
+
+  // Editorial texts
+  const editorialTag = document.getElementById('editorial-tag') as HTMLElement;
+  const editorialTitle = document.getElementById('editorial-title') as HTMLElement;
+  const editorialSubtitle = document.getElementById('editorial-subtitle') as HTMLElement;
+
+  let currentSlide = 0;
+  let intervalId: any;
+
+  function showSlide(index: number) {
+    if (slideImgs.length === 0) return;
+    
+    // Bounds wrapping
+    if (index >= slideImgs.length) currentSlide = 0;
+    else if (index < 0) currentSlide = slideImgs.length - 1;
+    else currentSlide = index;
+
+    // Apply active class to image showcases with clean scale effect
+    slideImgs.forEach((bg, idx) => {
+      if (idx === currentSlide) {
+        bg.classList.remove('opacity-0', 'scale-105', 'z-0');
+        bg.classList.add('opacity-100', 'scale-100', 'z-10');
+      } else {
+        bg.classList.remove('opacity-100', 'scale-100', 'z-10');
+        bg.classList.add('opacity-0', 'scale-105', 'z-0');
+      }
+    });
+
+    // Elegant Editorial fade and shift transition for texts
+    [editorialTitle, editorialSubtitle, editorialTag].forEach(el => {
+      if (el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(12px)';
+      }
+    });
+
+    setTimeout(() => {
+      const data = carouselSlides[currentSlide];
+      
+      if (editorialTag) editorialTag.textContent = data.tag;
+      if (editorialTitle) editorialTitle.innerHTML = data.title;
+      if (editorialSubtitle) editorialSubtitle.textContent = data.subtitle;
+
+      [editorialTitle, editorialSubtitle, editorialTag].forEach(el => {
+        if (el) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    }, 200);
+
+    // Update Editorial Progress Fill indicators
+    progressBtns.forEach((btn, idx) => {
+      const fill = btn.querySelector('.editorial-progress-fill') as HTMLElement;
+      if (fill) {
+        if (idx === currentSlide) {
+          fill.style.width = '100%';
+        } else {
+          fill.style.width = '0';
+        }
+      }
+    });
+  }
+
+  // Interactive slider timing
+  function startLoop() {
+    stopLoop();
+    intervalId = setInterval(() => {
+      showSlide(currentSlide + 1);
+    }, 6500);
+  }
+
+  function stopLoop() {
+    if (intervalId) clearInterval(intervalId);
+  }
+
+  // Bind new premium indicators
+  progressBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-slide-index') || '0');
+      showSlide(idx);
+      startLoop();
+    });
+  });
+
+  // Init
+  startLoop();
+
+  // --- INSTITUTIONAL VIDEO LIGHTBOX CONTROLLER ---
+  const videoPlayBtn = document.getElementById('play-institutional-video');
+  const videoLightbox = document.getElementById('video-lightbox') as HTMLElement;
+  const videoClose = document.getElementById('video-close');
+  const videoBackdrop = document.getElementById('video-backdrop');
+  const videoIframe = document.getElementById('video-iframe') as HTMLIFrameElement;
+
+  const videoUrl = 'https://www.youtube.com/embed/n4fC5iZtC6A?autoplay=1';
+
+  videoPlayBtn?.addEventListener('click', () => {
+    if (videoIframe) videoIframe.src = videoUrl;
+    videoLightbox.classList.remove('hidden');
+    videoLightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    stopLoop();
+  });
+
+  function closeVideo() {
+    if (videoIframe) videoIframe.src = '';
+    videoLightbox.classList.add('hidden');
+    videoLightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+    startLoop();
+  }
+
+  videoClose?.addEventListener('click', closeVideo);
+  videoBackdrop?.addEventListener('click', closeVideo);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !videoLightbox.classList.contains('hidden')) {
+      closeVideo();
+    }
+  });
+
+  // Wire Solicitar admision matricula modal
+  document.getElementById('hero-inscribete')?.addEventListener('click', () => {
+    (window as any).openModal?.();
+  });
+</script>
+
+<style>
+  /* Premium Transition styles for dynamic text changes */
+  #editorial-title,
+  #editorial-subtitle,
+  #editorial-tag {
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+</style>

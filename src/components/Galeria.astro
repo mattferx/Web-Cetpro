@@ -1,0 +1,154 @@
+---
+// Galeria.astro — Clean institutional masonry gallery with lightbox
+const BASE = 'https://www.cetprociroalegria.edu.pe';
+
+const images = [
+  { src: `${BASE}/imagenes/fotos%20carrusel/carrusel.1.jpeg`,              alt: 'CETPRO Ciro Alegría - Frontis Institucional'           },
+  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.1.jpeg`, alt: 'Taller de Fabricación de Prendas' },
+  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.1.jpeg`,  alt: 'Taller de Panadería y Pastelería'  },
+  { src: `${BASE}/imagenes/computacion%20e%20informatica/computacion.1.jpeg`,        alt: 'Laboratorio de Computación e Informática' },
+  { src: `${BASE}/imagenes/ESTILISMO/estilismo.1.jpeg`,                             alt: 'Taller de Estilismo Profesional'     },
+  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.2.jpeg`, alt: 'Clase Práctica de Confección'  },
+  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.2.jpeg`,  alt: 'Elaboración de Productos de Repostería' },
+  { src: `${BASE}/imagenes/computacion%20e%20informatica/computacion.2.jpeg`,        alt: 'Sesión Práctica de Ofimática'        },
+  { src: `${BASE}/imagenes/ESTILISMO/estilismo.2.jpeg`,                             alt: 'Prácticas de Cosmetología'           },
+  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.3.jpeg`, alt: 'Uso de Máquinas de Costura Industrial' },
+  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.3.jpeg`,  alt: 'Taller de Elaboración de Panes'      },
+  { src: `${BASE}/imagenes/fotos%20carrusel/carrusel3.jpeg`,                         alt: 'Estudiantes del CETPRO'              },
+];
+---
+
+<section id="galeria" class="py-20 lg:py-28 relative bg-gray-50 border-b border-gray-100">
+  <div class="relative section-wrapper">
+
+    <!-- Header -->
+    <div class="text-center mb-12 reveal">
+      <span class="badge mb-3">
+        <i class="fa-solid fa-images text-brand-700 mr-1"></i>
+        Galería de Fotos
+      </span>
+      <h2 class="section-title text-gray-900 mb-4">
+        Nuestras <span class="text-brand-700">Instalaciones</span>
+      </h2>
+      <p class="text-gray-650 text-base max-w-xl mx-auto">
+        Conoce los talleres de aprendizaje, laboratorios y áreas comunes donde desarrollarás tus habilidades.
+      </p>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4" id="gallery-grid">
+      {images.map((img, i) => (
+        <div
+          class="gallery-item break-inside-avoid bg-white p-2 border border-gray-200 rounded-lg cursor-pointer hover:border-brand-300 hover:shadow-sm transition-all duration-300 group reveal"
+          data-index={i}
+          data-src={img.src}
+          data-alt={img.alt}
+        >
+          <div class="relative overflow-hidden rounded-md bg-gray-100">
+            <img
+              src={img.src}
+              alt={img.alt}
+              class="w-full object-cover transition-transform duration-500 group-hover:scale-103 rounded-md"
+              loading="lazy"
+              onerror="this.closest('.gallery-item').style.display='none'"
+            />
+            <!-- Clean overlay with light icon -->
+            <div class="absolute inset-0 bg-brand-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="bg-white text-brand-900 rounded-full w-9 h-9 shadow-md flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- LIGHTBOX (Clean dark overlay overlay but clear elements) -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualizador de imágenes"
+  >
+    <div class="absolute inset-0 bg-black/85 backdrop-blur-xs" id="lightbox-backdrop"></div>
+
+    <div class="relative z-10 max-w-4xl w-full flex flex-col items-center gap-4">
+      <!-- Close button -->
+      <button
+        id="lightbox-close"
+        class="absolute -top-12 right-0 text-white/80 hover:text-white transition-colors text-2xl"
+        aria-label="Cerrar visualizador"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Navigation buttons (Always accessible) -->
+      <button id="lightbox-prev" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 text-white/60 hover:text-white text-3xl transition-colors hidden sm:block" aria-label="Anterior">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button id="lightbox-next" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 text-white/60 hover:text-white text-3xl transition-colors hidden sm:block" aria-label="Siguiente">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Visualized Image -->
+      <div class="bg-white p-2 rounded-lg shadow-2xl max-w-full">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full rounded-md object-contain" />
+      </div>
+      <p id="lightbox-caption" class="text-white text-sm font-semibold tracking-wide bg-black/50 px-4 py-1.5 rounded-full"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox') as HTMLElement;
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lbCaption = document.getElementById('lightbox-caption') as HTMLElement;
+  const lbClose = document.getElementById('lightbox-close');
+  const lbBackdrop = document.getElementById('lightbox-backdrop');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
+
+  let currentIndex = 0;
+  const srcs: string[] = [];
+  const alts: string[] = [];
+
+  items.forEach((item) => {
+    srcs.push(item.getAttribute('data-src') || '');
+    alts.push(item.getAttribute('data-alt') || '');
+    item.addEventListener('click', () => {
+      currentIndex = parseInt(item.getAttribute('data-index') || '0');
+      openLightbox(currentIndex);
+    });
+  });
+
+  function openLightbox(i: number) {
+    lbImg.src = srcs[i];
+    lbImg.alt = alts[i];
+    lbCaption.textContent = alts[i];
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lbBackdrop?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => { currentIndex = (currentIndex - 1 + srcs.length) % srcs.length; openLightbox(currentIndex); });
+  lbNext?.addEventListener('click', () => { currentIndex = (currentIndex + 1) % srcs.length; openLightbox(currentIndex); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + srcs.length) % srcs.length; openLightbox(currentIndex); }
+      if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % srcs.length; openLightbox(currentIndex); }
+    }
+  });
+</script>

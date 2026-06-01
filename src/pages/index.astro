@@ -1,0 +1,83 @@
+---
+// src/pages/index.astro — Main page that composes all components
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Especialidades from '../components/Especialidades.astro';
+import Convenios from '../components/Convenios.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Galeria from '../components/Galeria.astro';
+import Faqs from '../components/Faqs.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import ModalForm from '../components/ModalForm.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout
+  title="CETPRO Ciro Alegría - Educación Técnica de Calidad | Yarinacocha, Ucayali"
+  description="En el CETPRO Ciro Alegría formamos profesionales técnicos de excelencia en Yarinacocha, Ucayali. Especialidades: Confección, Panadería, Computación, Estilismo, Corte Industrial y Barbería. ¡Matrícula abierta!"
+>
+  <!-- Sticky gold-line institutional navigation -->
+  <Navbar />
+
+  <!-- Main content -->
+  <main>
+    <Hero />
+    <Nosotros />
+    <Especialidades />
+    <Convenios />
+    <Testimonios />
+    <Galeria />
+    <Faqs />
+    <Contacto />
+  </main>
+
+  <Footer />
+
+  <!-- Modal pre-inscripción (global, mounted once) -->
+  <ModalForm />
+
+  <!-- Floating WhatsApp bubble -->
+  <a
+    href="https://wa.me/51965367436?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20las%20especialidades%20del%20CETPRO%20Ciro%20Alegr%C3%ADa."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contáctanos por WhatsApp"
+    id="whatsapp-fab"
+    class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-400 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300"
+  >
+    <i class="fa-brands fa-whatsapp text-white text-2xl"></i>
+  </a>
+
+  <!-- Back-to-top button (appears after scroll) -->
+  <button
+    id="back-to-top"
+    aria-label="Volver arriba"
+    class="fixed bottom-24 right-6 z-50 w-11 h-11 bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-brand-700 hover:border-brand-300 transition-all duration-300 hover:scale-110 opacity-0 pointer-events-none rounded-lg"
+  >
+    <i class="fa-solid fa-chevron-up text-sm"></i>
+  </button>
+
+  <script>
+    // Back-to-top visibility
+    const backToTop = document.getElementById('back-to-top') as HTMLElement;
+    window.addEventListener('scroll', () => {
+      const visible = window.scrollY > 400;
+      backToTop.style.opacity = visible ? '1' : '0';
+      backToTop.style.pointerEvents = visible ? 'auto' : 'none';
+    }, { passive: true });
+
+    backToTop?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Wire extra CTA buttons in new sections to modal
+    ['faq-inscribete'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('click', () => {
+        (window as any).openModal?.();
+      });
+    });
+  </script>
+</BaseLayout>
