@@ -5,16 +5,16 @@ const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 
 // Verificamos si las credenciales son reales o marcadores de posición
-export const isConfigured = 
-  projectId && 
-  projectId !== 'tu_project_id_aqui' && 
+export const isConfigured =
+  projectId &&
+  projectId !== 'tu_project_id_aqui' &&
   projectId !== 'placeholder' &&
   projectId.trim() !== '';
 
 export const sanityClient = createClient({
   projectId: isConfigured ? projectId : 'placeholder',
   dataset: dataset,
-  useCdn: true, // true para usar la CDN y caché rápida de Sanity
+  useCdn: false, // true para usar la CDN y caché rápida de Sanity
   apiVersion: '2024-03-11',
 });
 
