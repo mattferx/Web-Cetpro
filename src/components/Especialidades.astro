@@ -1,144 +1,287 @@
 ---
-// Especialidades.astro — Premium editorial catalog with asymmetrical detail frames
+// Especialidades.astro — Catálogo de especialidades técnicas con Sanity CMS + fallback
+import { sanityClient, urlFor, isConfigured } from '../lib/sanity';
+
 const BASE = 'https://www.cetprociroalegria.edu.pe';
 
-const specialties = [
+interface Especialidad {
+  id: string;
+  title: string;
+  desc: string;
+  duration: string;
+  fechaInicio?: string;
+  img: string;
+  cuposAgotados: boolean;
+}
+
+const fallbackSpecialties: Especialidad[] = [
   {
     id: 'fabricacion',
     title: 'Fabricación de Prendas de Vestir',
-    desc: 'Domina técnicas avanzadas de patronaje, diseño de moda y confección de prendas con maquinaria textil industrial de alta tecnología.',
+    desc: 'Domina técnicas avanzadas de patronaje, diseño de moda y confección de prendas con maquinaria textil industrial de alta tecnología. El egresado está capacitado para gestionar talleres de confección y crear colecciones bajo estándares comerciales.',
     duration: '12 meses',
-    icon: 'fa-scissors',
-    accentColor: 'border-l-4 border-rose-600',
-    iconColor: 'text-rose-600 bg-rose-50',
     img: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.1.jpeg`,
+    cuposAgotados: false,
   },
   {
     id: 'panaderia',
     title: 'Panadería y Pastelería',
-    desc: 'Adquiere destrezas artesanales y modernas de panificación, pastelería fina y decoración de postres bajo estándares comerciales de alta cocina.',
+    desc: 'Adquiere destrezas artesanales y modernas de panificación, pastelería fina, chocolatería y decoración de postres. Aprende a operar equipos comerciales y gestionar costos para emprender tu propio negocio gastronómico.',
     duration: '8 meses',
-    icon: 'fa-wheat-awn',
-    accentColor: 'border-l-4 border-amber-500',
-    iconColor: 'text-amber-600 bg-amber-50',
     img: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.1.jpeg`,
+    cuposAgotados: false,
   },
   {
     id: 'computacion',
     title: 'Computación e Informática',
-    desc: 'Capacítate en las herramientas de productividad informática esenciales: ofimática corporativa, diseño gráfico digital y soporte técnico.',
+    desc: 'Capacítate en las herramientas de productividad informática esenciales: ofimática corporativa, administración de sistemas, diseño gráfico digital y soporte técnico para optimizar procesos comerciales y administrativos.',
     duration: '18 meses',
-    icon: 'fa-laptop-code',
-    accentColor: 'border-l-4 border-blue-600',
-    iconColor: 'text-blue-600 bg-blue-50',
     img: `${BASE}/imagenes/computacion%20e%20informatica/computacion.1.jpeg`,
+    cuposAgotados: false,
   },
   {
     id: 'estilismo',
     title: 'Estilismo Profesional',
-    desc: 'Especialízate en la cosmetología de alta demanda: corte de cabello, colorimetría, peinados complejos, tratamiento capilar y maquillaje.',
+    desc: 'Especialízate en la cosmetología de alta demanda: corte de cabello, colorimetría avanzada, peinados de gala, tratamiento capilar, manicure y maquillaje profesional bajo criterios de bioseguridad.',
     duration: '12 meses',
-    icon: 'fa-wand-magic-sparkles',
-    accentColor: 'border-l-4 border-purple-600',
-    iconColor: 'text-purple-600 bg-purple-50',
     img: `${BASE}/imagenes/ESTILISMO/estilismo.1.jpeg`,
+    cuposAgotados: false,
   },
   {
     id: 'corte',
     title: 'Corte y Ensamblaje Industrial',
-    desc: 'Aprende patronaje a escala industrial, trazo de precisión en masa y técnicas de ensamblaje con estándares rigurosos de control de calidad.',
+    desc: 'Aprende patronaje a escala industrial, trazo de precisión en masa y técnicas de ensamblaje con estándares rigurosos de control de calidad. Ideal para desempeñarse en fábricas textiles y talleres de confección a gran escala.',
     duration: '6 meses',
-    icon: 'fa-industry',
-    accentColor: 'border-l-4 border-teal-600',
-    iconColor: 'text-teal-600 bg-teal-50',
     img: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.3.jpeg`,
+    cuposAgotados: false,
   },
   {
     id: 'barberia',
     title: 'Barbería y Peluquería',
-    desc: 'Especialízate en cortes masculinos de precisión, degradados (fade), diseño de barba, afeitado clásico a navaja y colorimetría capilar.',
+    desc: 'Especialízate en cortes masculinos de precisión, degradados (fade), diseño de barba, tratamiento facial masculino, afeitado clásico a navaja y colorimetría capilar conforme a las tendencias urbanas actuales.',
     duration: '6 meses',
-    icon: 'fa-scissors',
-    accentColor: 'border-l-4 border-sky-600',
-    iconColor: 'text-sky-600 bg-sky-50',
     img: `${BASE}/imagenes/ESTILISMO/estilismo.6.jpeg`,
+    cuposAgotados: false,
   },
 ];
+
+let specialties: Especialidad[] = fallbackSpecialties;
+
+if (isConfigured) {
+  try {
+    const data = await sanityClient.fetch(
+      `*[_type == "especialidad" && activo == true] | order(orden asc){ nombre, descripcion, imagen, duracion, fechaInicio, cuposAgotados }`
+    );
+    if (data && data.length > 0) {
+      specialties = data.map((item: any, i: number) => {
+        return {
+          id: `esp-${i}`,
+          title: item.nombre,
+          desc: item.descripcion,
+          duration: item.duracion,
+          fechaInicio: item.fechaInicio,
+          img: item.imagen ? urlFor(item.imagen).width(800).height(500).url() : '',
+          cuposAgotados: item.cuposAgotados ?? false,
+        };
+      });
+    }
+  } catch (e) {
+    // Usamos fallback
+  }
+}
 ---
 
-<section id="especialidades" class="py-24 lg:py-32 relative bg-gray-50 border-b border-gray-100">
-  
-  <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle, #000000 1px, transparent 1px); background-size: 24px 24px;"></div>
-
+<section id="especialidades" class="py-32 lg:py-40 relative bg-stone-100 border-b border-stone-200">
   <div class="relative section-wrapper">
-
-    <!-- Header -->
-    <div class="text-center mb-20 reveal">
-      <span class="inline-block px-3.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-brand-50 text-brand-700 border border-brand-100 mb-3">
-        Programas de Estudio
-      </span>
-      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
-        Especialidades Técnicas de <span class="text-brand-700">Rango Oficial</span>
+    
+    <!-- Editorial Section Header -->
+    <div class="mb-24 reveal">
+      <span class="overline">Oferta Académica</span>
+      <h2 class="section-title text-navy-800">
+        Especialidades Técnicas con <br />
+        <span class="italic font-serif text-gold-500">Valor Oficial</span>.
       </h2>
-      <p class="text-gray-650 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mt-2 font-medium">
-        Planes curriculares alineados a las demandas del mercado regional, autorizados y licenciados por el MINEDU.
+      <p class="text-stone-600 text-base font-light max-w-2xl mt-4 leading-relaxed">
+        Nuestros programas de estudio técnico-productivos están autorizados y certificados por el Ministerio de Educación (MINEDU), asegurando la inserción laboral inmediata de nuestros egresados.
       </p>
     </div>
 
-    <!-- Editorial List Layout (Alternative, High-End Card Catalog) -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {specialties.map(({ id, title, desc, duration, icon, accentColor, iconColor, img }) => (
-        <article
-          class={`bg-white border border-gray-150 rounded-xl overflow-hidden flex flex-col hover:border-gray-300 hover:shadow-xl transition-all duration-300 reveal group ${accentColor}`}
-          id={`specialty-${id}`}
-        >
-          <!-- Cinematic Image frame inside card -->
-          <div class="relative h-52 overflow-hidden bg-gray-100">
-            <img
-              src={img}
-              alt={title}
-              class="w-full h-full object-cover transition-transform duration-750 group-hover:scale-104"
-              loading="lazy"
-              onerror="this.style.display='none'; this.parentElement.classList.add('bg-brand-900')"
-            />
-            
-            <!-- Float indicators -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-            
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10">
-              <span class="px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-xs border border-white/10 text-white text-[9px] font-bold uppercase tracking-wider">
-                <i class="fa-solid fa-clock mr-1 text-accent-400"></i>
-                {duration}
-              </span>
-              <div class={`w-9 h-9 rounded-lg flex items-center justify-center border border-white/20 shadow-md ${iconColor}`}>
-                <i class={`fa-solid ${icon} text-sm`}></i>
+    <!-- Academic Catalog Accordion List -->
+    <div class="border-t border-stone-300 divide-y divide-stone-300 reveal">
+      {specialties.map(({ id, title, desc, duration, fechaInicio, img, cuposAgotados }, index) => {
+        const orderNum = String(index + 1).padStart(2, '0');
+        return (
+          <div class="specialty-item group" data-id={id}>
+            <!-- Accordion Header Trigger -->
+            <button
+              class="specialty-trigger w-full py-8 flex items-center justify-between text-left focus:outline-none cursor-pointer group-hover:bg-white/40 px-4 transition-colors duration-200"
+              aria-expanded="false"
+              aria-controls={`panel-${id}`}
+            >
+              <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 flex-grow">
+                <!-- Row Number -->
+                <span class="font-serif text-2xl text-gold-500/80 tracking-tight select-none">
+                  {orderNum}
+                </span>
+                
+                <!-- Specialty Title -->
+                <h3 class="font-serif text-xl sm:text-2xl md:text-3xl text-navy-800 group-hover:text-navy-950 transition-colors">
+                  {title}
+                </h3>
+              </div>
+              
+              <div class="flex items-center gap-8 pl-4 flex-shrink-0">
+                <!-- Duration Badge -->
+                <span class="hidden sm:inline-block text-xs uppercase tracking-widest text-stone-500 font-semibold">
+                  {duration}
+                </span>
+                
+                <!-- Expanded Indicator Icon -->
+                <span class="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-navy-800 transition-transform duration-300 specialty-icon-wrapper group-hover:border-navy-800">
+                  <i class="fa-solid fa-plus text-[10px] transition-transform duration-300"></i>
+                </span>
+              </div>
+            </button>
+
+            <!-- Collapsible Panel Content -->
+            <div
+              id={`panel-${id}`}
+              class="spec-panel"
+              aria-hidden="true"
+            >
+              <div class="spec-panel-content">
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-16 pt-2 pb-10 px-4 border-t border-dashed border-stone-200">
+                  
+                  <!-- Left side: Description & Details -->
+                  <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                      <p class="text-stone-600 text-base leading-relaxed font-light">
+                        {desc}
+                      </p>
+                      
+                      <!-- Additional details -->
+                      <div class="grid sm:grid-cols-2 gap-4 text-xs font-semibold uppercase tracking-wider text-stone-600">
+                        <div>
+                          <span class="text-stone-400 block mb-1">Duración del programa:</span>
+                          <span class="text-navy-800">{duration}</span>
+                        </div>
+                        {fechaInicio && (
+                          <div>
+                            <span class="text-stone-400 block mb-1">Próxima Convocatoria:</span>
+                            <span class="text-gold-500">{fechaInicio}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <!-- CTA for Admission -->
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                      <button
+                        class="specialty-inscribete btn-primary bg-navy-800 text-white hover:bg-navy-900 text-xs px-6 py-3 uppercase tracking-widest font-bold disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed cursor-pointer"
+                        data-specialty={title}
+                        disabled={cuposAgotados}
+                      >
+                        {cuposAgotados ? 'Cupos Agotados' : 'Iniciar Ficha de Preinscripción'}
+                      </button>
+                      
+                      {cuposAgotados && (
+                        <span class="text-xs font-bold text-red-600 uppercase tracking-wider">
+                          <i class="fa-solid fa-circle-exclamation mr-1"></i>
+                          Matrículas cerradas temporalmente
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <!-- Right side: Cinematic Image -->
+                  <div class="lg:col-span-5">
+                    <div class="aspect-[16/10] overflow-hidden bg-stone-200 border border-stone-200 shadow-subtle rounded-[4px]">
+                      <img
+                        src={img}
+                        alt={title}
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-103"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+
+                </div>
               </div>
             </div>
           </div>
-
-          <!-- Editorial descriptive area -->
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
-            <div class="space-y-2">
-              <h3 class="font-display font-extrabold text-gray-900 text-lg group-hover:text-brand-700 transition-colors duration-200 leading-snug">
-                {title}
-              </h3>
-              <p class="text-gray-550 text-xs sm:text-sm leading-relaxed font-medium">
-                {desc}
-              </p>
-            </div>
-
-            <!-- Pre-enrollment elegant button -->
-            <button
-              class="specialty-inscribete w-full py-3 rounded-md bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
-              data-specialty={title}
-            >
-              <i class="fa-solid fa-file-pen text-accent-400"></i>
-              Ficha de Inscripción
-            </button>
-          </div>
-        </article>
-      ))}
+        );
+      })}
     </div>
 
   </div>
 </section>
+
+<script>
+  // Accordion list controller
+  const items = document.querySelectorAll('.specialty-item');
+
+  items.forEach((item) => {
+    const trigger = item.querySelector('.specialty-trigger') as HTMLButtonElement;
+    const panel = item.querySelector('.spec-panel') as HTMLElement;
+    const icon = item.querySelector('.specialty-icon-wrapper i') as HTMLElement;
+
+    trigger?.addEventListener('click', () => {
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+      // Close all other panels
+      items.forEach((otherItem) => {
+        if (otherItem !== item) {
+          const otherTrigger = otherItem.querySelector('.specialty-trigger') as HTMLButtonElement;
+          const otherPanel = otherItem.querySelector('.spec-panel') as HTMLElement;
+          const otherIcon = otherItem.querySelector('.specialty-icon-wrapper i') as HTMLElement;
+
+          otherTrigger?.setAttribute('aria-expanded', 'false');
+          otherPanel?.classList.remove('open');
+          otherPanel?.setAttribute('aria-hidden', 'true');
+          otherIcon?.classList.remove('fa-minus');
+          otherIcon?.classList.add('fa-plus');
+          otherIcon?.style.setProperty('transform', 'rotate(0deg)');
+        }
+      });
+
+      // Toggle current panel
+      if (isExpanded) {
+        trigger.setAttribute('aria-expanded', 'false');
+        panel.classList.remove('open');
+        panel.setAttribute('aria-hidden', 'true');
+        icon.classList.remove('fa-minus');
+        icon.classList.add('fa-plus');
+        icon.style.setProperty('transform', 'rotate(0deg)');
+      } else {
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+        icon.classList.remove('fa-plus');
+        icon.classList.add('fa-minus');
+        icon.style.setProperty('transform', 'rotate(180deg)');
+      }
+    });
+  });
+
+  // Wire buttons to open pre-enrollment modal
+  document.querySelectorAll('.specialty-inscribete').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const specialty = (e.currentTarget as HTMLButtonElement).getAttribute('data-specialty') || '';
+      // Set the input select option to this specialty
+      const select = document.getElementById('form-especialidad') as HTMLSelectElement;
+      if (select && specialty) {
+        // Find matching option
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].text.toLowerCase().includes(specialty.toLowerCase()) || 
+              specialty.toLowerCase().includes(select.options[i].text.toLowerCase())) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      
+      // Open the global pre-inscription modal
+      (window as any).openModal?.();
+    });
+  });
+</script>

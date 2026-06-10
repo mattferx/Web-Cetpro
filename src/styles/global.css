@@ -1,198 +1,209 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ──────────────────────────────────────────────
-   BASE RESETS & SMOOTH SCROLL
-   Estilo institucional claro por defecto.
-─────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   BASE RESETS
+══════════════════════════════════════════════════════════════ */
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply bg-gray-50 text-gray-800 font-sans antialiased;
+    background-color: #FAFAF8;
+    color: #1c2848;
+    font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
   }
-  * {
-    box-sizing: border-box;
+  * { box-sizing: border-box; }
+
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    letter-spacing: -0.01em;
   }
 }
 
-/* ──────────────────────────────────────────────
-   CUSTOM SCROLLBAR
-─────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  @apply bg-gray-100;
-}
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400;
-}
+/* ══════════════════════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F5F3EF; }
+::-webkit-scrollbar-thumb { background: #D6D1C6; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #B8B2A4; }
 
-/* ──────────────────────────────────────────────
-   REUSABLE COMPONENT CLASSES
-─────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   COMPONENT CLASSES
+══════════════════════════════════════════════════════════════ */
 @layer components {
 
-  /* Section wrapper */
+  /* ── Layout ── */
   .section-wrapper {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
   }
 
-  /* Sobria tipografía académica - reemplazo de gradientes neón */
-  .gradient-text {
-    @apply bg-gradient-to-r from-brand-900 to-brand-700 bg-clip-text text-transparent font-extrabold;
+  /* ── Section divider ── */
+  .section-rule {
+    @apply block w-10 h-0.5 bg-gold-400 mb-6;
   }
 
-  /* Tarjeta institucional sobria (anteriormente glass-card) */
-  .glass-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    @apply rounded-xl shadow-card transition-all duration-300;
+  /* ── Overline label (eyebrow text above titles) ── */
+  .overline {
+    @apply block text-[11px] font-semibold uppercase tracking-widest2 text-gold-500 mb-4;
   }
 
-  /* Botón primario institucional — Azul real del logo */
-  .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-md font-semibold
-           bg-brand-700 text-white hover:bg-brand-800 hover:shadow-md
-           transition-all duration-200 active:scale-95 cursor-pointer text-sm;
-  }
-
-  /* Botón gold — Para destacados de mayor jerarquía */
-  .btn-gold {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-md font-bold
-           bg-accent-500 text-brand-900 hover:bg-accent-400 hover:shadow-md
-           transition-all duration-200 active:scale-95 cursor-pointer text-sm;
-  }
-
-  /* Botón secundario outline */
-  .btn-secondary {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-md font-semibold
-           border border-gray-300 text-gray-700 bg-white
-           hover:bg-gray-50 hover:text-brand-900 hover:border-gray-400
-           transition-all duration-200 active:scale-95 cursor-pointer text-sm;
-  }
-
-  /* Distintivo / Badge */
-  .badge {
-    @apply inline-block px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider
-           bg-brand-50 text-brand-700 border border-brand-100;
-  }
-
-  /* Títulos de sección */
+  /* ── Section titles ── */
   .section-title {
-    @apply font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-gray-900;
+    @apply font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight2 text-navy-800;
   }
 
-  /* Campos de formulario institucionales */
-  .form-input {
-    @apply w-full px-3 py-2 rounded-md bg-white border border-gray-300 text-gray-800
-           placeholder-gray-400 focus:outline-none focus:border-brand-700 focus:ring-2
-           focus:ring-brand-700/20 transition-all duration-150 text-sm;
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 rounded-none
+           bg-navy-800 text-white font-semibold text-sm tracking-wide
+           hover:bg-navy-900 transition-colors duration-200
+           active:scale-[0.98] cursor-pointer;
+  }
+  .btn-primary-light {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 rounded-none
+           bg-white text-navy-800 font-semibold text-sm tracking-wide
+           hover:bg-stone-100 transition-colors duration-200
+           active:scale-[0.98] cursor-pointer;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 rounded-none
+           border border-current text-navy-800 font-semibold text-sm tracking-wide
+           hover:bg-navy-800 hover:text-white transition-all duration-200
+           active:scale-[0.98] cursor-pointer;
+  }
+  .btn-outline-white {
+    @apply inline-flex items-center gap-2.5 px-7 py-3.5 rounded-none
+           border border-white/40 text-white font-semibold text-sm tracking-wide
+           hover:bg-white hover:text-navy-800 transition-all duration-200
+           active:scale-[0.98] cursor-pointer;
   }
 
+  /* ── Form ── */
   .form-label {
-    @apply block text-sm font-semibold text-gray-700 mb-1.5;
+    @apply block text-xs font-semibold uppercase tracking-wider text-navy-700 mb-2;
   }
+  .form-input {
+    @apply w-full px-4 py-3 bg-white border border-stone-300 text-navy-800
+           placeholder-stone-400 text-sm font-medium rounded-none
+           focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800/20
+           transition-all duration-150;
+  }
+
+  /* ── Nav link ── */
+  .nav-link {
+    position: relative;
+    @apply text-xs font-semibold uppercase tracking-widest text-navy-700
+           hover:text-navy-950 transition-colors duration-200;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: #C9A84C;
+    transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after { width: 100%; }
 }
 
-/* ──────────────────────────────────────────────
-   DECORATIVE GRID & CARDS
-─────────────────────────────────────────────── */
-.hero-bg-grid {
-  background-image:
-    radial-gradient(circle, rgba(15, 37, 69, 0.04) 1px, transparent 1px);
-  background-size: 30px 30px;
-}
-
-.specialty-card:hover {
-  @apply shadow-card-hover border-gray-300 -translate-y-1;
-}
-
-/* ──────────────────────────────────────────────
-   ANIMATION DELAYS
-─────────────────────────────────────────────── */
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
-.delay-600 { animation-delay: 0.6s; }
-
-/* ──────────────────────────────────────────────
-   INTERSECTION OBSERVER CLASSES
-─────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   REVEAL ANIMATION (Intersection Observer)
+══════════════════════════════════════════════════════════════ */
 .reveal {
   opacity: 0;
-  transform: translateY(15px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+              transform 0.7s cubic-bezier(0.16,1,0.3,1);
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* ──────────────────────────────────────────────
-   NAVBAR ACTIVE LINK INDICATOR
-─────────────────────────────────────────────── */
-.nav-link {
-  position: relative;
-  padding-bottom: 2px;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: #eab308; /* Official logo gold */
-  border-radius: 99px;
-  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
-}
-
-/* ──────────────────────────────────────────────
-   PREMIUM ACCORDION & CARD HOVERS
-─────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   FAQ ACCORDION (CSS grid animation)
+══════════════════════════════════════════════════════════════ */
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.faq-panel.open {
-  grid-template-rows: 1fr;
+.faq-panel.open { grid-template-rows: 1fr; }
+.faq-panel-content { overflow: hidden; }
+
+/* ══════════════════════════════════════════════════════════════
+   SPECIALTIES ACCORDION LIST (horizontal expand)
+══════════════════════════════════════════════════════════════ */
+.spec-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.faq-panel-content {
-  overflow: hidden;
+.spec-panel.open { grid-template-rows: 1fr; }
+.spec-panel-content { overflow: hidden; }
+
+/* ══════════════════════════════════════════════════════════════
+   TESTIMONIALS CAROUSEL
+══════════════════════════════════════════════════════════════ */
+.testimonial-slide {
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.premium-hover-card {
-  position: relative;
-  overflow: hidden;
+/* ══════════════════════════════════════════════════════════════
+   CONVENIOS TICKER
+══════════════════════════════════════════════════════════════ */
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker 40s linear infinite;
 }
-.premium-hover-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: #eab308; /* brand-gold accent color */
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 10;
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
-.premium-hover-card:hover::before {
+
+/* ══════════════════════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════════════════════ */
+.modal-panel {
+  animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HERO PARALLAX OVERLAY
+══════════════════════════════════════════════════════════════ */
+.hero-overlay {
+  background: linear-gradient(
+    to right,
+    rgba(8, 15, 30, 0.82) 0%,
+    rgba(8, 15, 30, 0.65) 60%,
+    rgba(8, 15, 30, 0.30) 100%
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GALLERY MASONRY
+══════════════════════════════════════════════════════════════ */
+.gallery-item img {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
 }
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item { overflow: hidden; }

@@ -1,102 +1,131 @@
 ---
-// Galeria.astro — Clean institutional masonry gallery with lightbox
+// Galeria.astro — Galería institucional dinámica con Sanity + fallback masonry + lightbox
+import { sanityClient, urlFor, isConfigured } from '../lib/sanity';
+
 const BASE = 'https://www.cetprociroalegria.edu.pe';
 
-const images = [
-  { src: `${BASE}/imagenes/fotos%20carrusel/carrusel.1.jpeg`,              alt: 'CETPRO Ciro Alegría - Frontis Institucional'           },
-  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.1.jpeg`, alt: 'Taller de Fabricación de Prendas' },
-  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.1.jpeg`,  alt: 'Taller de Panadería y Pastelería'  },
-  { src: `${BASE}/imagenes/computacion%20e%20informatica/computacion.1.jpeg`,        alt: 'Laboratorio de Computación e Informática' },
-  { src: `${BASE}/imagenes/ESTILISMO/estilismo.1.jpeg`,                             alt: 'Taller de Estilismo Profesional'     },
-  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.2.jpeg`, alt: 'Clase Práctica de Confección'  },
-  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.2.jpeg`,  alt: 'Elaboración de Productos de Repostería' },
-  { src: `${BASE}/imagenes/computacion%20e%20informatica/computacion.2.jpeg`,        alt: 'Sesión Práctica de Ofimática'        },
-  { src: `${BASE}/imagenes/ESTILISMO/estilismo.2.jpeg`,                             alt: 'Prácticas de Cosmetología'           },
-  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.3.jpeg`, alt: 'Uso de Máquinas de Costura Industrial' },
-  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.3.jpeg`,  alt: 'Taller de Elaboración de Panes'      },
-  { src: `${BASE}/imagenes/fotos%20carrusel/carrusel3.jpeg`,                         alt: 'Estudiantes del CETPRO'              },
+// Imágenes de respaldo
+const fallbackImages = [
+  { src: `${BASE}/imagenes/fotos%20carrusel/carrusel.1.jpeg`,              alt: 'CETPRO Ciro Alegría - Frontis Institucional',         isNew: false },
+  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.1.jpeg`, alt: 'Taller de Fabricación de Prendas',  isNew: false },
+  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.1.jpeg`,  alt: 'Taller de Panadería y Pastelería',        isNew: false },
+  { src: `${BASE}/imagenes/computacion%20e%20informatica/computacion.1.jpeg`,        alt: 'Laboratorio de Computación e Informática',isNew: false },
+  { src: `${BASE}/imagenes/ESTILISMO/estilismo.1.jpeg`,                             alt: 'Taller de Estilismo Profesional',          isNew: false },
+  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.2.jpeg`, alt: 'Clase Práctica de Confección',   isNew: false },
+  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.2.jpeg`,  alt: 'Elaboración de Productos de Repostería',  isNew: false },
+  { src: `${BASE}/imagenes/computacion%20e%20informatica/computacion.2.jpeg`,        alt: 'Sesión Práctica de Ofimática',            isNew: false },
+  { src: `${BASE}/imagenes/ESTILISMO/estilismo.2.jpeg`,                             alt: 'Prácticas de Cosmetología',               isNew: false },
+  { src: `${BASE}/imagenes/fabricacion%20de%20prendas%20de%20vestir/fabricacion%20de%20prendas.3.jpeg`, alt: 'Uso de Máquinas de Costura Industrial', isNew: false },
+  { src: `${BASE}/imagenes/panaderia%20y%20pasteleria/panaderia_pasteleria.3.jpeg`,  alt: 'Taller de Elaboración de Panes',          isNew: false },
+  { src: `${BASE}/imagenes/fotos%20carrusel/carrusel3.jpeg`,                         alt: 'Estudiantes del CETPRO',                  isNew: false },
 ];
+
+let sanityImages: { src: string; alt: string; isNew: boolean }[] = [];
+
+if (isConfigured) {
+  try {
+    const sanityData = await sanityClient.fetch(`*[_type == "galeria"] | order(_createdAt desc) { imagen, alt }`);
+    if (sanityData && sanityData.length > 0) {
+      sanityImages = sanityData.map((item: any) => ({
+        src: urlFor(item.imagen).width(800).url() || '',
+        alt: item.alt || 'Imagen de la Galería',
+        isNew: true,
+      })).filter((img: any) => img.src);
+    }
+  } catch (error) {
+    console.error('Error cargando imágenes de Sanity:', error);
+  }
+}
+
+const maxFallback = Math.max(0, 12 - sanityImages.length);
+const images = [...sanityImages, ...fallbackImages.slice(0, maxFallback)];
 ---
 
-<section id="galeria" class="py-20 lg:py-28 relative bg-gray-50 border-b border-gray-100">
+<section id="galeria" class="py-32 lg:py-40 relative bg-white border-b border-stone-200">
   <div class="relative section-wrapper">
 
     <!-- Header -->
-    <div class="text-center mb-12 reveal">
-      <span class="badge mb-3">
-        <i class="fa-solid fa-images text-brand-700 mr-1"></i>
-        Galería de Fotos
-      </span>
-      <h2 class="section-title text-gray-900 mb-4">
-        Nuestras <span class="text-brand-700">Instalaciones</span>
+    <div class="mb-24 reveal">
+      <span class="overline">Registro Visual</span>
+      <h2 class="section-title text-navy-800">
+        Nuestra Galería e <br />
+        <span class="italic font-serif text-gold-500">Instalaciones</span>.
       </h2>
-      <p class="text-gray-650 text-base max-w-xl mx-auto">
-        Conoce los talleres de aprendizaje, laboratorios y áreas comunes donde desarrollarás tus habilidades.
+      <p class="text-stone-600 text-base font-light max-w-2xl mt-4 leading-relaxed">
+        Explora nuestros laboratorios, talleres de costura, panadería y estilismo equipados para simular condiciones reales del sector productivo.
       </p>
     </div>
 
-    <!-- Masonry Grid -->
-    <div class="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4" id="gallery-grid">
+    <!-- Masonry Grid — Direct to the bone, tight gaps, no border frames -->
+    <div class="columns-2 sm:columns-3 lg:columns-4 gap-2 space-y-2" id="gallery-grid">
       {images.map((img, i) => (
         <div
-          class="gallery-item break-inside-avoid bg-white p-2 border border-gray-200 rounded-lg cursor-pointer hover:border-brand-300 hover:shadow-sm transition-all duration-300 group reveal"
+          class="gallery-item break-inside-avoid relative cursor-pointer overflow-hidden rounded-[4px] group reveal bg-stone-100"
           data-index={i}
           data-src={img.src}
           data-alt={img.alt}
         >
-          <div class="relative overflow-hidden rounded-md bg-gray-100">
-            <img
-              src={img.src}
-              alt={img.alt}
-              class="w-full object-cover transition-transform duration-500 group-hover:scale-103 rounded-md"
-              loading="lazy"
-              onerror="this.closest('.gallery-item').style.display='none'"
-            />
-            <!-- Clean overlay with light icon -->
-            <div class="absolute inset-0 bg-brand-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <div class="bg-white text-brand-900 rounded-full w-9 h-9 shadow-md flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="w-full object-cover transition-transform duration-700 group-hover:scale-104"
+            loading="lazy"
+            onerror="this.closest('.gallery-item').style.display='none'"
+          />
+          
+          <!-- Modern Label "Novedad" if it is from Sanity -->
+          {img.isNew && (
+            <div class="absolute top-3 left-3 px-2 py-0.5 bg-navy-950/80 border border-white/10 text-white text-[8px] font-semibold uppercase tracking-widest z-10">
+              Nuevo
             </div>
+          )}
+          
+          <!-- Sleek Clean Hover Overlay -->
+          <div class="absolute inset-0 bg-navy-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span class="text-white text-xs uppercase tracking-widest font-semibold border border-white/30 px-3 py-1.5 backdrop-blur-xs transition-transform duration-300 translate-y-2 group-hover:translate-y-0">
+              Expandir
+            </span>
           </div>
         </div>
       ))}
     </div>
   </div>
 
-  <!-- LIGHTBOX (Clean dark overlay overlay but clear elements) -->
+  <!-- LIGHTBOX — Minimalist, no padding, raw display -->
   <div
     id="lightbox"
-    class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy-950/95 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
     aria-label="Visualizador de imágenes"
   >
-    <div class="absolute inset-0 bg-black/85 backdrop-blur-xs" id="lightbox-backdrop"></div>
+    <div class="absolute inset-0 bg-transparent" id="lightbox-backdrop"></div>
 
-    <div class="relative z-10 max-w-4xl w-full flex flex-col items-center gap-4">
+    <div class="relative z-10 max-w-5xl w-full flex flex-col items-center justify-center">
       <!-- Close button -->
       <button
         id="lightbox-close"
-        class="absolute -top-12 right-0 text-white/80 hover:text-white transition-colors text-2xl"
+        class="absolute -top-12 right-0 text-white/80 hover:text-white transition-colors text-2xl w-10 h-10 rounded-full flex items-center justify-center bg-black/40 border border-white/10"
         aria-label="Cerrar visualizador"
       >
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <!-- Navigation buttons (Always accessible) -->
-      <button id="lightbox-prev" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 text-white/60 hover:text-white text-3xl transition-colors hidden sm:block" aria-label="Anterior">
-        <i class="fa-solid fa-chevron-left"></i>
+      <!-- Navigation buttons -->
+      <button id="lightbox-prev" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-3xl transition-colors hidden sm:flex w-12 h-12 items-center justify-center rounded-full bg-black/30 border border-white/10 hover:bg-black/60" aria-label="Anterior">
+        <i class="fa-solid fa-chevron-left text-base"></i>
       </button>
-      <button id="lightbox-next" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 text-white/60 hover:text-white text-3xl transition-colors hidden sm:block" aria-label="Siguiente">
-        <i class="fa-solid fa-chevron-right"></i>
+      <button id="lightbox-next" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-3xl transition-colors hidden sm:flex w-12 h-12 items-center justify-center rounded-full bg-black/30 border border-white/10 hover:bg-black/60" aria-label="Siguiente">
+        <i class="fa-solid fa-chevron-right text-base"></i>
       </button>
 
-      <!-- Visualized Image -->
-      <div class="bg-white p-2 rounded-lg shadow-2xl max-w-full">
-        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full rounded-md object-contain" />
+      <!-- Visualized Image Frame -->
+      <div class="max-w-full overflow-hidden border border-white/10 shadow-deep rounded-[4px] bg-black">
+        <img id="lightbox-img" src="" alt="" class="max-h-[70vh] max-w-full object-contain" />
       </div>
-      <p id="lightbox-caption" class="text-white text-sm font-semibold tracking-wide bg-black/50 px-4 py-1.5 rounded-full"></p>
+      
+      <!-- Caption -->
+      <p id="lightbox-caption" class="text-stone-300 text-xs font-semibold uppercase tracking-widest mt-6 text-center"></p>
     </div>
   </div>
 </section>

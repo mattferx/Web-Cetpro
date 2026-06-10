@@ -1,75 +1,70 @@
 ---
-// Navbar.astro — Sticky navigation bar with clean institutional style
+// Navbar.astro — Ultra-clean institutional navigation bar
 ---
 
 <header
   id="navbar"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/97 backdrop-blur-md border-b border-gray-150 shadow-sm"
-  style="border-top: 3px solid #eab308;"
+  class="fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300"
+  style="border-bottom: 1px solid #EBE8E0;"
 >
+  <!-- Gold accent line top -->
+  <div class="h-[2px] w-full bg-gold-400"></div>
+
   <div class="section-wrapper">
     <div class="flex items-center justify-between h-16 lg:h-20">
 
       <!-- LOGO -->
-      <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
-        <div class="relative">
-          <img
-            src="https://www.cetprociroalegria.edu.pe/imagenes/logo.png"
-            alt="Logo CETPRO Ciro Alegría"
-            class="h-10 w-10 lg:h-12 lg:w-12 rounded-full object-cover ring-2 ring-brand-700/20 group-hover:ring-brand-700/40 transition-all duration-300"
-            loading="eager"
-          />
-        </div>
-        <div class="leading-tight">
-          <span class="block font-display font-bold text-gray-900 text-sm lg:text-base tracking-tight group-hover:text-brand-700 transition-colors">
+      <a href="#inicio" class="flex items-center gap-3.5 group flex-shrink-0">
+        <img
+          src="https://www.cetprociroalegria.edu.pe/imagenes/logo.png"
+          alt="Logo CETPRO Ciro Alegría"
+          class="h-9 w-9 rounded-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+          loading="eager"
+        />
+        <div class="leading-snug">
+          <span class="block font-serif text-base text-navy-800 leading-tight group-hover:text-navy-950 transition-colors">
             CETPRO Ciro Alegría
           </span>
-          <span class="block text-[10px] lg:text-xs text-gray-500 font-semibold tracking-wider uppercase">
-            Educación Técnica de Excelencia
+          <span class="block text-[9px] text-stone-400 font-semibold uppercase tracking-widest2">
+            Yarinacocha · Ucayali
           </span>
         </div>
       </a>
 
       <!-- DESKTOP NAV -->
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Navegación principal">
+      <nav class="hidden lg:flex items-center gap-10" aria-label="Navegación principal">
         {[
-          { href: '#inicio',        icon: 'fa-house',           label: 'Inicio'        },
-          { href: '#nosotros',      icon: 'fa-users',           label: 'Nosotros'      },
-          { href: '#especialidades',icon: 'fa-graduation-cap',  label: 'Especialidades'},
-          { href: '#galeria',       icon: 'fa-images',          label: 'Galería'       },
-          { href: '#contacto',      icon: 'fa-envelope',        label: 'Contacto'      },
-        ].map(({ href, icon, label }) => (
-          <a
-            href={href}
-            class="nav-link flex items-center gap-1.5 text-sm font-semibold text-gray-700 hover:text-brand-800 transition-colors duration-200"
-          >
-            <i class={`fa-solid ${icon} text-xs text-brand-600`}></i>
-            {label}
-          </a>
+          { href: '#inicio',         label: 'Inicio'         },
+          { href: '#nosotros',       label: 'Nosotros'       },
+          { href: '#especialidades', label: 'Especialidades' },
+          { href: '#noticias',       label: 'Noticias'       },
+          { href: '#galeria',        label: 'Galería'        },
+          { href: '#contacto',       label: 'Contacto'       },
+        ].map(({ href, label }) => (
+          <a href={href} class="nav-link">{label}</a>
         ))}
       </nav>
 
       <!-- CTA + HAMBURGER -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-4">
         <button
           id="nav-inscribete"
-          class="hidden sm:inline-flex btn-primary py-2.5 px-5 shadow-sm"
+          class="hidden sm:inline-flex btn-primary text-xs py-2.5 px-5"
           aria-label="Inscribirse"
         >
-          <i class="fa-solid fa-rocket text-xs"></i>
-          Inscríbete
+          Inscribirse
         </button>
 
         <button
           id="hamburger"
-          class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          class="lg:hidden flex flex-col gap-1.5 p-2"
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
-          <span class="burger-line block w-5 h-0.5 bg-gray-700 rounded transition-all duration-300"></span>
-          <span class="burger-line block w-5 h-0.5 bg-gray-700 rounded transition-all duration-300"></span>
-          <span class="burger-line block w-5 h-0.5 bg-gray-700 rounded transition-all duration-300"></span>
+          <span class="burger-line block w-5 h-px bg-navy-800 transition-all duration-300"></span>
+          <span class="burger-line block w-5 h-px bg-navy-800 transition-all duration-300"></span>
+          <span class="burger-line block w-3 h-px bg-navy-800 transition-all duration-300"></span>
         </button>
       </div>
     </div>
@@ -78,31 +73,31 @@
   <!-- MOBILE MENU -->
   <div
     id="mobile-menu"
-    class="lg:hidden overflow-hidden max-h-0 transition-all duration-300 ease-in-out bg-white border-t border-gray-100"
+    class="lg:hidden overflow-hidden max-h-0 transition-all duration-300 ease-in-out bg-white"
+    style="border-top: 1px solid #EBE8E0;"
     aria-hidden="true"
   >
-    <nav class="section-wrapper pb-6 pt-2 flex flex-col gap-1">
+    <nav class="section-wrapper py-6 flex flex-col gap-0.5">
       {[
-        { href: '#inicio',         icon: 'fa-house',           label: 'Inicio'         },
-        { href: '#nosotros',       icon: 'fa-users',           label: 'Nosotros'       },
-        { href: '#especialidades', icon: 'fa-graduation-cap',  label: 'Especialidades' },
-        { href: '#galeria',        icon: 'fa-images',          label: 'Galería'        },
-        { href: '#contacto',       icon: 'fa-envelope',        label: 'Contacto'       },
-      ].map(({ href, icon, label }) => (
+        { href: '#inicio',         label: 'Inicio'         },
+        { href: '#nosotros',       label: 'Nosotros'       },
+        { href: '#especialidades', label: 'Especialidades' },
+        { href: '#noticias',       label: 'Noticias'       },
+        { href: '#galeria',        label: 'Galería'        },
+        { href: '#contacto',       label: 'Contacto'       },
+      ].map(({ href, label }) => (
         <a
           href={href}
-          class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-md text-gray-700 hover:text-brand-700 hover:bg-gray-50 transition-all duration-200 font-semibold text-sm"
+          class="mobile-nav-link block py-3 text-xs font-semibold uppercase tracking-widest text-navy-700 hover:text-navy-950 transition-colors border-b border-stone-100"
         >
-          <i class={`fa-solid ${icon} w-4 text-brand-600`}></i>
           {label}
         </a>
       ))}
       <button
         id="nav-inscribete-mobile"
-        class="btn-primary mt-3 justify-center w-full py-3"
+        class="btn-primary mt-5 justify-center w-full text-xs"
       >
-        <i class="fa-solid fa-rocket text-sm"></i>
-        Inscríbete Ahora
+        Inscribirse Ahora
       </button>
     </nav>
   </div>
@@ -119,32 +114,44 @@
     isOpen = !isOpen;
     hamburger.setAttribute('aria-expanded', String(isOpen));
     mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-
     if (isOpen) {
       mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
-      burgerLines[0].classList.add('rotate-45', 'translate-y-2');
-      burgerLines[1].classList.add('opacity-0');
-      burgerLines[2].classList.add('-rotate-45', '-translate-y-2');
+      burgerLines[0]?.classList.add('rotate-45', 'translate-y-[5px]');
+      burgerLines[1]?.classList.add('opacity-0');
+      burgerLines[2]?.classList.add('-rotate-45', '-translate-y-[10px]', '!w-5');
     } else {
       mobileMenu.style.maxHeight = '0';
-      burgerLines.forEach((l) => l.classList.remove('rotate-45','translate-y-2','opacity-0','-rotate-45','-translate-y-2'));
+      burgerLines.forEach(l => l.classList.remove('rotate-45','translate-y-[5px]','opacity-0','-rotate-45','-translate-y-[10px]','!w-5'));
     }
   }
 
   hamburger.addEventListener('click', toggleMenu);
-
-  // Close on mobile link click
-  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
     link.addEventListener('click', () => { if (isOpen) toggleMenu(); });
   });
 
-  // Navbar scroll class (e.g. dynamic shadow)
+  // Scroll shadow
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
-      navbar?.classList.add('shadow-md');
+      navbar?.style.setProperty('box-shadow', '0 1px 16px rgba(0,0,0,0.08)');
     } else {
-      navbar?.classList.remove('shadow-md');
+      navbar?.style.setProperty('box-shadow', 'none');
     }
   }, { passive: true });
+
+  // Active link spy
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => {
+          l.classList.remove('active');
+          if (l.getAttribute('href') === `#${entry.target.id}`) l.classList.add('active');
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
 </script>

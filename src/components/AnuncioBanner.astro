@@ -1,0 +1,102 @@
+---
+// AnuncioBanner.astro — Barra de anuncio institucional sticky superior, gestionada desde Sanity
+import { sanityClient, urlFor, isConfigured } from '../lib/sanity';
+
+interface Banner {
+  texto: string;
+  textoBoton?: string;
+  linkBoton?: string;
+  color: 'gold' | 'blue' | 'red' | 'green';
+  activo: boolean;
+}
+
+let banner: Banner | null = null;
+
+if (isConfigured) {
+  try {
+    const result = await sanityClient.fetch(
+      `*[_type == "anuncioBanner" && activo == true][0]{ texto, textoBoton, linkBoton, color, activo }`
+    );
+    if (result?.activo) banner = result;
+  } catch (e) {
+    // Si Sanity falla, no mostramos el banner
+  }
+}
+
+// Mapa de colores del banner
+const colorMap = {
+  gold:  { bar: 'bg-accent-500',   text: 'text-brand-950', btn: 'bg-brand-950 text-accent-400 hover:bg-brand-800' },
+  blue:  { bar: 'bg-brand-700',    text: 'text-white',      btn: 'bg-white text-brand-700 hover:bg-gray-100'       },
+  red:   { bar: 'bg-red-600',      text: 'text-white',      btn: 'bg-white text-red-600 hover:bg-red-50'           },
+  green: { bar: 'bg-laurel-600',   text: 'text-white',      btn: 'bg-white text-laurel-700 hover:bg-laurel-50'     },
+};
+
+const c = banner ? (colorMap[banner.color] ?? colorMap.gold) : colorMap.gold;
+---
+
+{banner && (
+  <div
+    id="announcement-banner"
+    class={`fixed top-0 left-0 right-0 z-[60] w-full ${c.bar} ${c.text} py-2 px-4 shadow-sm`}
+    role="alert"
+    aria-live="polite"
+  >
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 text-center flex-wrap">
+      <!-- Ícono decorativo -->
+      <i class="fa-solid fa-bullhorn text-sm flex-shrink-0 opacity-80"></i>
+
+      <!-- Texto principal -->
+      <span class="text-xs sm:text-sm font-bold tracking-wide">{banner.texto}</span>
+
+      <!-- Botón CTA opcional -->
+      {banner.textoBoton && banner.linkBoton && (
+        <a
+          href={banner.linkBoton}
+          class={`${c.btn} text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-md transition-colors duration-200 flex-shrink-0`}
+        >
+          {banner.textoBoton}
+        </a>
+      )}
+    </div>
+
+    <!-- Botón de cierre -->
+    <button
+      id="close-banner"
+      class={`absolute right-3 top-1/2 -translate-y-1/2 ${c.text} opacity-60 hover:opacity-100 transition-opacity text-base cursor-pointer`}
+      aria-label="Cerrar anuncio"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+)}
+
+<script>
+  const banner = document.getElementById('announcement-banner');
+  const navbar = document.getElementById('navbar');
+  const closeBtn = document.getElementById('close-banner');
+
+  if (banner && navbar) {
+    const updateLayout = () => {
+      if (banner.classList.contains('hidden')) return;
+      const height = banner.offsetHeight;
+      navbar.style.top = `${height}px`;
+      document.body.style.paddingTop = `${height}px`;
+    };
+
+    // Initialize layout
+    updateLayout();
+
+    // Use ResizeObserver to watch for banner height changes (e.g. text wrapping on window resize)
+    const resizeObserver = new ResizeObserver(() => {
+      updateLayout();
+    });
+    resizeObserver.observe(banner);
+
+    closeBtn?.addEventListener('click', () => {
+      banner.classList.add('hidden');
+      navbar.style.top = '0';
+      document.body.style.paddingTop = '0';
+      resizeObserver.disconnect();
+    });
+  }
+</script>

@@ -1,104 +1,69 @@
 ---
-// Convenios.astro — Premium editorial partnerships and stats block
+// Convenios.astro — Partnerships and stats block with a continuous horizontal ticker
 const partners = [
-  {
-    name: 'Municipalidad Distrital de Yarinacocha',
-    sector: 'Gestión Pública',
-    icon: 'fa-building-columns',
-    color: 'text-brand-700 bg-brand-50 border-brand-100',
-  },
-  {
-    name: 'Hospital Regional de Pucallpa',
-    sector: 'Sector Salud',
-    icon: 'fa-hospital',
-    color: 'text-rose-700 bg-rose-50 border-rose-100',
-  },
-  {
-    name: 'Cámara de Comercio de Ucayali',
-    sector: 'Comercio Regional',
-    icon: 'fa-briefcase',
-    color: 'text-amber-700 bg-amber-50 border-amber-100',
-  },
-  {
-    name: 'UGEL Coronel Portillo',
-    sector: 'Educación y Cultura',
-    icon: 'fa-graduation-cap',
-    color: 'text-laurel-600 bg-laurel-50 border-laurel-100',
-  },
-  {
-    name: 'Industrias Textiles de Ucayali',
-    sector: 'Manufactura y Costura',
-    icon: 'fa-industry',
-    color: 'text-indigo-700 bg-indigo-50 border-indigo-100',
-  },
-  {
-    name: 'Hoteles & Restaurantes Ucayali',
-    sector: 'Turismo y Gastronomía',
-    icon: 'fa-utensils',
-    color: 'text-orange-700 bg-orange-50 border-orange-100',
-  },
+  'Municipalidad Distrital de Yarinacocha',
+  'Hospital Regional de Pucallpa',
+  'Cámara de Comercio de Ucayali',
+  'UGEL Coronel Portillo',
+  'Industrias Textiles de Ucayali',
+  'Asociación de Hoteles & Restaurantes Ucayali',
+  'Empresas Tecnológicas Ucayali',
+  'Clínica San Martín de Pucallpa',
 ];
 
+// Duplicate partners array for a seamless ticker animation loop
+const tickerPartners = [...partners, ...partners];
+
 const stats = [
-  { value: '120+', label: 'Empresas Aliadas', icon: 'fa-handshake' },
-  { value: '85%', label: 'Inserción Laboral', icon: 'fa-chart-line' },
-  { value: '3 meses', label: 'Prácticas Aseguradas', icon: 'fa-calendar-check' },
+  { value: '120+', label: 'Empresas Aliadas' },
+  { value: '85%', label: 'Inserción Laboral' },
+  { value: '3 meses', label: 'Prácticas Aseguradas' },
 ];
 ---
 
-<section id="convenios" class="py-24 lg:py-32 bg-white relative overflow-hidden border-b border-gray-150">
-  
-  <div class="relative section-wrapper">
-
-    <!-- Asymmetrical Layout: Left Stats, Right Grid -->
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      
-      <!-- LEFT COLUMN: Value Proposition & Stats -->
-      <div class="lg:col-span-5 space-y-8 reveal text-center lg:text-left">
-        <div class="space-y-4">
-          <span class="inline-block px-3.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-brand-50 text-brand-700 border border-brand-100">
-            Vinculación Laboral
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
-            Convenios que Impulsan tu <span class="text-brand-700">Futuro Profesional</span>
-          </h2>
-          <p class="text-gray-650 text-sm sm:text-base leading-relaxed font-medium">
-            Garantizamos la inserción e inserción laboral de nuestros estudiantes a través de convenios de cooperación interinstitucional estratégica.
-          </p>
-        </div>
-
-        <!-- High-End Stats Stack -->
-        <div class="space-y-4 pt-4 border-t border-gray-150 max-w-sm mx-auto lg:mx-0">
-          {stats.map(({ value, label, icon }) => (
-            <div class="flex items-center gap-4 bg-gray-50 border border-gray-200/80 p-4 rounded-xl shadow-sm hover:border-gray-300 transition-colors duration-200">
-              <div class="w-10 h-10 rounded-lg bg-brand-900 text-white flex items-center justify-center flex-shrink-0">
-                <i class={`fa-solid ${icon} text-sm`}></i>
-              </div>
-              <div class="text-left">
-                <div class="font-display font-extrabold text-gray-900 text-lg leading-none mb-1">{value}</div>
-                <div class="text-gray-500 text-[10px] font-bold uppercase tracking-wider">{label}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN: Elegant Partner Grid -->
-      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 reveal">
-        {partners.map(({ name, sector, icon, color }) => (
-          <div class="p-5 bg-gray-50 border border-gray-150 rounded-xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all duration-300 flex items-start gap-4">
-            <div class={`w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0 border ${color}`}>
-              <i class={`fa-solid ${icon} text-base`}></i>
-            </div>
-            <div class="space-y-1">
-              <h3 class="text-gray-900 font-bold text-sm leading-snug">{name}</h3>
-              <p class="text-gray-500 text-[10px] font-bold uppercase tracking-wider">{sector}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
+<section id="convenios" class="py-32 lg:py-40 bg-stone-100 relative overflow-hidden border-b border-stone-200">
+  <div class="relative section-wrapper z-10">
+    
+    <!-- Section Header (Centered) -->
+    <div class="text-center max-w-3xl mx-auto mb-24 reveal">
+      <span class="overline">Vinculación Laboral</span>
+      <h2 class="section-title text-navy-800">
+        Convenios que Impulsan tu <br />
+        <span class="italic font-serif text-gold-500">Desarrollo Profesional</span>.
+      </h2>
+      <p class="text-stone-600 text-base font-light mt-4 leading-relaxed">
+        Garantizamos que adquieras competencias reales y accedas a oportunidades laborales reales mediante alianzas firmadas con las empresas e instituciones más importantes de la región.
+      </p>
     </div>
 
+    <!-- 3 Big Stats Centered -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 text-center max-w-4xl mx-auto mb-24 reveal">
+      {stats.map(({ value, label }) => (
+        <div class="space-y-3">
+          <p class="font-serif text-5xl sm:text-6xl lg:text-7xl text-navy-800 tracking-tight">{value}</p>
+          <div class="w-8 h-0.5 bg-gold-400 mx-auto"></div>
+          <p class="text-xs uppercase tracking-widest text-stone-500 font-semibold">{label}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+  <!-- Continuous Marquee/Ticker (Full Width, absolute horizontal line borders) -->
+  <div class="relative w-full border-y border-stone-300 py-6 bg-white overflow-hidden reveal">
+    <!-- Left & Right white gradient covers to fade-out the edges -->
+    <div class="absolute left-0 inset-y-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 inset-y-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+
+    <div class="ticker-track flex items-center">
+      {tickerPartners.map((partner, idx) => (
+        <div class="flex items-center gap-10 mx-5 flex-shrink-0">
+          <span class="font-serif text-base uppercase tracking-widest text-navy-800 font-medium select-none">
+            {partner}
+          </span>
+          <span class="w-1.5 h-1.5 bg-gold-400 rotate-45 flex-shrink-0 select-none"></span>
+        </div>
+      ))}
+    </div>
   </div>
 </section>

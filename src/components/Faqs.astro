@@ -1,106 +1,88 @@
 ---
-// Faqs.astro — Interactive accordion FAQs with smooth CSS transitions
+// Faqs.astro — Academic accordion FAQs with clean horizontal dividers
 const faqs = [
   {
     id: 'requisitos',
-    q: '¿Cuáles son los requisitos para inscribirse en el CETPRO?',
-    a: 'Los requisitos básicos son: DNI original y copia, certificado de estudios (mínimo secundaria completa o incompleta según la carrera), 2 fotos tamaño carné y el pago de la matrícula correspondiente. No se requiere prueba de admisión: el ingreso es directo.',
+    q: '¿Cuáles son los requisitos de admisión para el CETPRO?',
+    a: 'Los requisitos fundamentales son: copia de DNI, certificado de estudios (secundaria completa o incompleta, según la especialidad), dos fotografías de tamaño carné y el abono correspondiente por concepto de matrícula. Al ser de ingreso directo, no se requiere rendir examen de admisión.',
   },
   {
     id: 'horarios',
-    q: '¿Cuáles son los horarios de clases disponibles?',
-    a: 'Ofrecemos tres turnos para que puedas estudiar sin abandonar tu trabajo: Turno mañana (8:00 a.m. – 1:00 p.m.), Turno tarde (1:00 p.m. – 6:00 p.m.) y Turno noche (6:00 p.m. – 10:00 p.m.). La disponibilidad de turno varía según la especialidad y el ciclo académico.',
+    q: '¿Qué horarios y turnos de clase se encuentran disponibles?',
+    a: 'Para facilitar la continuidad laboral de nuestros estudiantes, contamos con tres turnos diferenciados: Turno mañana (8:00 a.m. – 1:00 p.m.), Turno tarde (1:00 p.m. – 6:00 p.m.) y Turno noche (6:00 p.m. – 10:00 p.m.). La disponibilidad horaria depende de la especialidad elegida.',
   },
   {
     id: 'duracion',
-    q: '¿Cuánto tiempo duran los programas de estudio?',
-    a: 'Las carreras técnicas del CETPRO tienen una duración de 6 a 18 meses, dependiendo de la especialidad. Cada programa se divide en módulos de aprendizaje que puedes culminar progresivamente. Al completar todos los módulos, obtienes el Título Técnico oficial.',
+    q: '¿Cuál es la duración de las especialidades técnicas?',
+    a: 'Nuestros programas de estudio tienen una duración que oscila entre los 6 y 18 meses, según el plan modular de cada especialidad. Al finalizar y aprobar todos los módulos correspondientes, el alumno recibe el Título Técnico oficial.',
   },
   {
     id: 'titulos',
-    q: '¿Los títulos que emite el CETPRO son reconocidos oficialmente?',
-    a: 'Sí. El CETPRO "Ciro Alegría" cuenta con autorización del Ministerio de Educación (MINEDU) del Perú. Los títulos de técnico que expedimos tienen validez oficial a nivel nacional y pueden ser utilizados para empleo formal, concursos públicos y trámites laborales.',
+    q: '¿Los títulos otorgados cuentan con reconocimiento oficial?',
+    a: 'Sí. El CETPRO Ciro Alegría es una institución pública debidamente licenciada por el Ministerio de Educación (MINEDU). Los títulos técnicos emitidos tienen valor oficial a nivel nacional y validez para cualquier postulación o empleo formal en el sector público o privado.',
   },
   {
     id: 'costo',
-    q: '¿Cuánto cuesta estudiar en el CETPRO?',
-    a: 'Al ser una institución pública de gestión directa, los costos son muy accesibles para la comunidad. La matrícula y las pensiones mensuales se establecen según directivas del MINEDU y la UGEL Coronel Portillo. Contáctanos por WhatsApp al +51 965 367 436 para recibir el tarifario actualizado del presente ciclo.',
+    q: '¿Cuáles son los costos de matrícula y mensualidades?',
+    a: 'Por tratarse de un centro de educación técnico-productivo del Estado, los costos son sumamente accesibles y regulados bajo directivas del sector educación. Para obtener la estructura tarifaria vigente del ciclo, puede comunicarse directamente por WhatsApp al +51 965 367 436.',
   },
   {
     id: 'practicas',
-    q: '¿El CETPRO facilita prácticas profesionales o empleos?',
-    a: 'Sí. Contamos con convenios con más de 120 empresas e instituciones de Ucayali que ofrecen plazas de prácticas pre-profesionales a nuestros alumnos. Además, al egresar, puedes acceder de forma gratuita a nuestra Bolsa Laboral activa, donde publicamos vacantes de empleo relacionadas con cada especialidad.',
-  },
-  {
-    id: 'inscripcion-online',
-    q: '¿Puedo iniciar el proceso de inscripción en línea?',
-    a: 'Sí. Puedes completar nuestro formulario de pre-inscripción en esta misma página (botón "Inscríbete" en la barra de navegación). Un asesor académico te contactará en menos de 24 horas para orientarte sobre los próximos pasos, fechas y documentos requeridos.',
+    q: '¿La institución cuenta con bolsa laboral o convenios de prácticas?',
+    a: 'Sí. Disponemos de convenios estratégicos con más de 120 empresas e instituciones de Ucayali. Esto permite asegurar las prácticas profesionales obligatorias y canalizar a nuestros graduados hacia empleos formales mediante nuestra Bolsa Laboral activa.',
   },
 ];
 ---
 
-<section id="preguntas-frecuentes" class="py-20 lg:py-28 bg-gray-50 border-b border-gray-100">
+<section id="preguntas-frecuentes" class="py-32 lg:py-40 bg-stone-50 border-b border-stone-200">
   <div class="section-wrapper">
+    <div class="grid lg:grid-cols-12 gap-16 lg:gap-24">
 
-    <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
-
-      <!-- Left: Header + CTA -->
-      <div class="lg:col-span-2 reveal">
-        <span class="badge mb-3 inline-block">
-          <i class="fa-solid fa-circle-question text-brand-700 mr-1"></i>
-          Preguntas Frecuentes
-        </span>
-        <h2 class="section-title text-gray-900 mb-4">
-          ¿Tiene alguna <span class="text-brand-700">duda?</span>
+      <!-- Left Column: Header + Action -->
+      <div class="lg:col-span-5 reveal">
+        <span class="overline">Preguntas Frecuentes</span>
+        <h2 class="section-title text-navy-800 mb-6">
+          Resolviendo tus <br />
+          <span class="italic font-serif text-gold-500">Dudas Académicas</span>.
         </h2>
-        <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-8">
-          Resolvemos las consultas más comunes sobre admisión, horarios, costos y títulos. 
-          Si no encuentra lo que busca, escríbanos directamente.
+        <p class="text-stone-600 text-base font-light leading-relaxed mb-8">
+          Encuentra respuestas rápidas sobre requisitos de inscripción, turnos, costos e inserción laboral. Si tienes otra consulta, nuestro equipo de admisiones está disponible para orientarte.
         </p>
 
-        <!-- Quick contact options -->
-        <div class="space-y-3">
-          <button
-            id="faq-inscribete"
-            class="flex items-center gap-3 p-4 bg-white border border-gray-200 rounded-lg hover:border-brand-300 hover:shadow-sm transition-all duration-200 group w-full text-left"
-          >
-            <div class="w-10 h-10 bg-brand-50 border border-brand-100 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-100 transition-colors">
-              <i class="fa-solid fa-file-pen text-brand-700 text-base"></i>
-            </div>
-            <div>
-              <div class="font-bold text-gray-900 text-xs">Solicitar Pre-Inscripción</div>
-              <div class="text-gray-500 text-[11px]">Sin costo · Respuesta en 24h</div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-gray-300 text-xs ml-auto group-hover:text-brand-600 transition-colors"></i>
-          </button>
-        </div>
+        <button
+          id="faq-inscribete"
+          class="btn-outline border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest cursor-pointer"
+        >
+          Iniciar Preinscripción
+        </button>
       </div>
 
-      <!-- Right: Accordion -->
-      <div class="lg:col-span-3 space-y-3 reveal">
-        {faqs.map(({ id, q, a }, index) => (
-          <div class="faq-item bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-brand-200 transition-colors duration-200 premium-hover-card" data-faq={id}>
-
+      <!-- Right Column: Accordion dividers -->
+      <div class="lg:col-span-7 border-t border-stone-300 divide-y divide-stone-300 reveal">
+        {faqs.map(({ id, q, a }) => (
+          <div class="faq-item group" data-faq={id}>
             <!-- Question trigger -->
             <button
-              class="faq-trigger w-full flex items-start gap-3 p-5 text-left hover:bg-gray-50 transition-colors duration-150"
+              class="faq-trigger w-full flex items-center justify-between py-6 text-left focus:outline-none cursor-pointer hover:bg-stone-100/30 px-2"
               aria-expanded="false"
               aria-controls={`faq-panel-${id}`}
             >
-              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700 text-[10px] font-black mt-0.5">
-                {index + 1}
+              <span class="font-serif text-lg sm:text-xl text-navy-800 group-hover:text-navy-950 transition-colors pr-6">
+                {q}
               </span>
-              <span class="font-semibold text-gray-900 text-sm leading-snug flex-1">{q}</span>
-              <i class="faq-icon fa-solid fa-chevron-down text-gray-400 text-xs flex-shrink-0 mt-1 transition-transform duration-200"></i>
+              
+              <span class="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-navy-800 transition-transform duration-300 faq-icon-wrapper flex-shrink-0">
+                <i class="fa-solid fa-plus text-[10px] transition-transform duration-300"></i>
+              </span>
             </button>
 
             <!-- Answer panel (CSS grid animation) -->
             <div class="faq-panel" id={`faq-panel-${id}`} role="region">
               <div class="faq-panel-content">
-                <div class="px-5 pb-5 pt-0">
-                  <div class="border-t border-gray-100 pt-4">
-                    <p class="text-gray-600 text-sm leading-relaxed pl-9">{a}</p>
-                  </div>
+                <div class="pb-8 px-2">
+                  <p class="text-stone-600 text-sm sm:text-base leading-relaxed font-light">
+                    {a}
+                  </p>
                 </div>
               </div>
             </div>
@@ -108,18 +90,17 @@ const faqs = [
         ))}
       </div>
     </div>
-
   </div>
 </section>
 
 <script>
-  // Smooth accordion with CSS grid-template-rows animation
+  // Accordion controller
   const faqItems = document.querySelectorAll('.faq-item');
 
   faqItems.forEach((item) => {
     const trigger = item.querySelector('.faq-trigger') as HTMLButtonElement;
     const panel   = item.querySelector('.faq-panel') as HTMLElement;
-    const icon    = item.querySelector('.faq-icon') as HTMLElement;
+    const icon    = item.querySelector('.faq-icon-wrapper i') as HTMLElement;
 
     trigger?.addEventListener('click', () => {
       const isOpen = panel.classList.contains('open');
@@ -127,25 +108,36 @@ const faqs = [
       // Close all others
       faqItems.forEach((other) => {
         const otherPanel = other.querySelector('.faq-panel') as HTMLElement;
-        const otherIcon  = other.querySelector('.faq-icon') as HTMLElement;
+        const otherIcon  = other.querySelector('.faq-icon-wrapper i') as HTMLElement;
         const otherBtn   = other.querySelector('.faq-trigger') as HTMLButtonElement;
+        
         if (other !== item) {
           otherPanel.classList.remove('open');
-          otherIcon.classList.remove('rotate-180');
+          otherIcon.classList.remove('fa-minus');
+          otherIcon.classList.add('fa-plus');
+          otherIcon.style.setProperty('transform', 'rotate(0deg)');
           otherBtn.setAttribute('aria-expanded', 'false');
         }
       });
 
-      // Toggle this one
+      // Toggle current
       if (isOpen) {
         panel.classList.remove('open');
-        icon.classList.remove('rotate-180');
+        icon.classList.remove('fa-minus');
+        icon.classList.add('fa-plus');
+        icon.style.setProperty('transform', 'rotate(0deg)');
         trigger.setAttribute('aria-expanded', 'false');
       } else {
         panel.classList.add('open');
-        icon.classList.add('rotate-180');
+        icon.classList.remove('fa-plus');
+        icon.classList.add('fa-minus');
+        icon.style.setProperty('transform', 'rotate(180deg)');
         trigger.setAttribute('aria-expanded', 'true');
       }
     });
+  });
+
+  document.getElementById('faq-inscribete')?.addEventListener('click', () => {
+    (window as any).openModal?.();
   });
 </script>

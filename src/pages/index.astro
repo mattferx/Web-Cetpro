@@ -1,12 +1,14 @@
 ---
-// src/pages/index.astro — Main page that composes all components
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AnuncioBanner from '../components/AnuncioBanner.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Nosotros from '../components/Nosotros.astro';
 import Especialidades from '../components/Especialidades.astro';
+import Noticias from '../components/Noticias.astro';
 import Convenios from '../components/Convenios.astro';
 import Testimonios from '../components/Testimonios.astro';
+import Egresados from '../components/Egresados.astro';
 import Galeria from '../components/Galeria.astro';
 import Faqs from '../components/Faqs.astro';
 import Contacto from '../components/Contacto.astro';
@@ -19,6 +21,9 @@ import '../styles/global.css';
   title="CETPRO Ciro Alegría - Educación Técnica de Calidad | Yarinacocha, Ucayali"
   description="En el CETPRO Ciro Alegría formamos profesionales técnicos de excelencia en Yarinacocha, Ucayali. Especialidades: Confección, Panadería, Computación, Estilismo, Corte Industrial y Barbería. ¡Matrícula abierta!"
 >
+  <!-- Barra de anuncio superior (gestionada por Sanity) -->
+  <AnuncioBanner />
+
   <!-- Sticky gold-line institutional navigation -->
   <Navbar />
 
@@ -27,8 +32,10 @@ import '../styles/global.css';
     <Hero />
     <Nosotros />
     <Especialidades />
+    <Noticias />
     <Convenios />
     <Testimonios />
+    <Egresados />
     <Galeria />
     <Faqs />
     <Contacto />
@@ -55,7 +62,7 @@ import '../styles/global.css';
   <button
     id="back-to-top"
     aria-label="Volver arriba"
-    class="fixed bottom-24 right-6 z-50 w-11 h-11 bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-brand-700 hover:border-brand-300 transition-all duration-300 hover:scale-110 opacity-0 pointer-events-none rounded-lg"
+    class="fixed bottom-24 right-6 z-50 w-11 h-11 bg-white border border-stone-200 shadow-subtle flex items-center justify-center text-stone-500 hover:text-navy-800 hover:border-gold-400 transition-all duration-300 hover:scale-105 opacity-0 pointer-events-none rounded-none"
   >
     <i class="fa-solid fa-chevron-up text-sm"></i>
   </button>

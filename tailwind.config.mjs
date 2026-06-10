@@ -4,85 +4,108 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Sora', 'sans-serif'],
+        sans:    ['Inter', 'system-ui', 'sans-serif'],
+        serif:   ['"DM Serif Display"', 'Georgia', 'serif'],
+        display: ['"DM Serif Display"', 'Georgia', 'serif'],
       },
       colors: {
+        // ── Institutional navy (primary) ──────────────────────────
+        navy: {
+          50:  '#f0f2f7',
+          100: '#dde2ee',
+          200: '#bbc5dd',
+          300: '#8fa0c6',
+          400: '#6378ac',
+          500: '#445a94',
+          600: '#35477a',
+          700: '#293963',
+          800: '#1c2848',  // main navy
+          900: '#101830',
+          950: '#080f1e',  // deepest navy
+        },
+        // ── Muted academic gold (accent) ─────────────────────────
+        gold: {
+          50:  '#fdf9ee',
+          100: '#f9f0d0',
+          200: '#f1dc9a',
+          300: '#e7c45f',
+          400: '#C9A84C',  // main gold — muted, elegant
+          500: '#b8922e',
+          600: '#9a7520',
+          700: '#7a5b17',
+          800: '#5e4411',
+          900: '#3e2d0b',
+        },
+        // ── Warm off-white stone (backgrounds) ───────────────────
+        stone: {
+          50:  '#FAFAF8',  // body bg
+          100: '#F5F3EF',  // section alt bg
+          200: '#EBE8E0',
+          300: '#D6D1C6',
+          400: '#B8B2A4',
+          500: '#8E8779',
+          600: '#6B6459',
+          700: '#4D4840',
+          800: '#302C27',
+          900: '#1A1815',
+        },
+        // ── Keep brand for Sanity CMS schema backward compat ────
         brand: {
-          50:  '#f4f5fe',
-          100: '#e8ebfd',
-          200: '#cdd4fa',
-          300: '#a0adf5',
-          400: '#7082e6',
-          500: '#445ad4',
-          600: '#3446b3',
-          700: '#283888', // Royal blue matching the logo
-          800: '#23327c',
-          900: '#1c2866', // Deep blue matching the logo
+          50:  '#f0f2f7',
+          100: '#dde2ee',
+          700: '#293963',
+          800: '#1c2848',
+          900: '#101830',
+          950: '#080f1e',
+        },
+        // ── Keep accent for Sanity CMS schema backward compat ───
+        accent: {
+          400: '#e7c45f',
+          500: '#C9A84C',
+          600: '#b8922e',
         },
         laurel: {
           50:  '#f3f6f3',
-          100: '#e3ebe3',
-          200: '#ccdccc',
-          300: '#a9c2a9',
-          400: '#83a483',
-          500: '#608660',
-          600: '#4a6b4a', // Muted green matching the logo
+          600: '#4a6b4a',
           700: '#3c553c',
-          800: '#314431',
-          900: '#293829',
-        },
-        accent: {
-          400: '#fbbf24', // Academic gold
-          500: '#eab308', // Bright gold matching the logo
-          600: '#ca8a04',
-          700: '#a16207',
         },
       },
+      spacing: {
+        '18': '4.5rem',
+        '22': '5.5rem',
+        '26': '6.5rem',
+        '30': '7.5rem',
+      },
+      letterSpacing: {
+        'widest2': '0.2em',
+        'widest3': '0.3em',
+      },
+      lineHeight: {
+        'tight2': '1.05',
+      },
       animation: {
-        'fade-in-up': 'fadeInUp 0.6s ease-out both',
-        'fade-in':    'fadeIn 0.5s ease-out both',
-        'scale-in':   'scaleIn 0.4s cubic-bezier(0.16,1,0.3,1) both',
-        'slide-down': 'slideDown 0.3s ease-out both',
-        'float':      'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-        'shimmer':    'shimmer 2s linear infinite',
+        'fade-in-up':  'fadeInUp 0.7s cubic-bezier(0.16,1,0.3,1) both',
+        'fade-in':     'fadeIn 0.5s ease-out both',
+        'ticker':      'ticker 30s linear infinite',
       },
       keyframes: {
         fadeInUp: {
-          '0%':   { opacity: '0', transform: 'translateY(20px)' },
+          '0%':   { opacity: '0', transform: 'translateY(24px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         fadeIn: {
           '0%':   { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        scaleIn: {
-          '0%':   { opacity: '0', transform: 'scale(0.96)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
+        ticker: {
+          '0%':   { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
-        slideDown: {
-          '0%':   { opacity: '0', transform: 'translateY(-10px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%':      { transform: 'translateY(-6px)' },
-        },
-        shimmer: {
-          '0%':   { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-      },
-      backdropBlur: {
-        xs: '2px',
       },
       boxShadow: {
-        'glass':  '0 4px 20px rgba(0, 0, 0, 0.05)',
-        'glow':   '0 4px 12px rgba(3, 74, 158, 0.15)',
-        'glow-accent': '0 4px 12px rgba(217, 119, 6, 0.15)',
-        'card':   '0 2px 12px rgba(0, 0, 0, 0.04)',
-        'card-hover': '0 10px 30px rgba(0, 0, 0, 0.08)',
+        'subtle': '0 1px 4px rgba(0,0,0,0.06)',
+        'lift':   '0 8px 32px rgba(0,0,0,0.10)',
+        'deep':   '0 24px 64px rgba(0,0,0,0.18)',
       },
     },
   },

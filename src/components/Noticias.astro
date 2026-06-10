@@ -1,0 +1,154 @@
+---
+// Noticias.astro — Sección de Noticias y Anuncios Institucionales con Sanity CMS
+import { sanityClient, urlFor, isConfigured } from '../lib/sanity';
+
+interface Noticia {
+  _id: string;
+  titulo: string;
+  resumen: string;
+  imagen?: any;
+  categoria: string;
+  fecha: string;
+}
+
+// Fallback noticias
+const fallbackNoticias: Noticia[] = [
+  {
+    _id: 'f1',
+    titulo: 'Inicio de Clases — Ciclo Académico II',
+    resumen: 'El nuevo periodo de clases inicia este 15 de julio. El proceso de matrícula se encuentra habilitado para todas las especialidades técnicas autorizadas.',
+    imagen: undefined,
+    categoria: 'inicio-clases',
+    fecha: '2026-07-01',
+  },
+  {
+    _id: 'f2',
+    titulo: 'Firma de Convenio Estratégico de Prácticas',
+    resumen: 'Nuestra institución formalizó un convenio de cooperación recíproca con destacadas corporaciones textiles de Ucayali para facilitar la inserción de egresados.',
+    imagen: undefined,
+    categoria: 'convenio',
+    fecha: '2026-06-10',
+  },
+  {
+    _id: 'f3',
+    titulo: 'Exposición Anual de Proyectos Técnicos',
+    resumen: 'Estudiantes del CETPRO presentarán sus proyectos finales e innovaciones de producto en la feria tecnológica institucional el último viernes del mes.',
+    imagen: undefined,
+    categoria: 'evento',
+    fecha: '2026-06-25',
+  },
+];
+
+let noticias: Noticia[] = fallbackNoticias;
+
+if (isConfigured) {
+  try {
+    const data = await sanityClient.fetch(
+      `*[_type == "noticia" && activo == true] | order(fecha desc)[0...6]{ _id, titulo, resumen, imagen, categoria, fecha }`
+    );
+    if (data && data.length > 0) noticias = data;
+  } catch (e) {
+    // Usamos fallback
+  }
+}
+
+const categoriaLabels: Record<string, string> = {
+  'inicio-clases': 'Convocatoria',
+  'matricula':     'Admisión',
+  'evento':        'Actividad',
+  'convenio':      'Convenio',
+  'logro':         'Institucional',
+  'general':       'Actualidad',
+};
+
+function formatFecha(fecha: string) {
+  try {
+    return new Date(fecha + 'T00:00:00').toLocaleDateString('es-PE', {
+      year: 'numeric', month: 'long', day: 'numeric',
+    });
+  } catch {
+    return fecha;
+  }
+}
+---
+
+<section id="noticias" class="py-32 lg:py-40 relative bg-white border-b border-stone-200">
+  <div class="relative section-wrapper">
+
+    <!-- Header -->
+    <div class="mb-24 reveal">
+      <span class="overline">Sala de Prensa</span>
+      <h2 class="section-title text-navy-800">
+        Noticias y <br />
+        <span class="italic font-serif text-gold-500">Crónica Académica</span>.
+      </h2>
+      <p class="text-stone-600 text-base font-light max-w-2xl mt-4 leading-relaxed">
+        Sigue de cerca las actividades institucionales, los convenios con el sector productivo y las últimas informaciones sobre admisiones y matrículas.
+      </p>
+    </div>
+
+    <!-- Journalistic Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-12">
+      {noticias.map((noticia) => {
+        const catLabel = categoriaLabels[noticia.categoria] ?? categoriaLabels.general;
+        const imgSrc = noticia.imagen ? urlFor(noticia.imagen).width(800).height(500).url() : null;
+        
+        return (
+          <article class="flex flex-col justify-between group reveal">
+            <div>
+              {/* Image block or elegant full navy block if image doesn't exist */}
+              {imgSrc ? (
+                <div class="aspect-[16/10] overflow-hidden bg-stone-100 border border-stone-200 shadow-subtle mb-6 rounded-[4px]">
+                  <img
+                    src={imgSrc}
+                    alt={noticia.titulo}
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div class="aspect-[16/10] bg-navy-800 flex flex-col justify-between p-6 mb-6 border border-navy-950 rounded-[4px]">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">
+                    {catLabel}
+                  </span>
+                  <h4 class="font-serif text-lg text-white leading-snug line-clamp-3">
+                    {noticia.titulo}
+                  </h4>
+                  <div class="h-0.5 w-8 bg-gold-400"></div>
+                </div>
+              )}
+
+              {/* Meta information */}
+              <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-stone-500 mb-3">
+                <span class="text-gold-500">{catLabel}</span>
+                <span class="text-stone-300">·</span>
+                <span>{formatFecha(noticia.fecha)}</span>
+              </div>
+
+              {/* Title & summary */}
+              <h3 class="font-serif text-xl sm:text-2xl text-navy-800 group-hover:text-navy-950 transition-colors leading-snug mb-3">
+                {noticia.titulo}
+              </h3>
+              
+              <p class="text-stone-600 text-sm leading-relaxed font-light line-clamp-3">
+                {noticia.resumen}
+              </p>
+            </div>
+
+            {/* Read more button link */}
+            <div class="pt-6 mt-6 border-t border-stone-100">
+              <a
+                href="#contacto"
+                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navy-800 hover:text-gold-500 transition-colors duration-200"
+              >
+                <span>Más Detalles</span>
+                <span class="text-gold-400">—</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+  </div>
+</section>
